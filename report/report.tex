@@ -1,0 +1,192 @@
+% =====================================================================
+%  ML4H Project 2 -- Task 4 report template
+%  PhysioNet/CinC Challenge 2012: ICU in-hospital mortality prediction
+%
+%  - 1--2 pages, covering Task 4 (open-ended final task) and comparison
+%    with the Tasks 1--3 baselines.
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=1.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{parskip}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{url}
+\usepackage{float}
+
+\usepackage[section]{placeins} % figures/tables stay within their section
+\usepackage[hidelinks]{hyperref}
+
+% \reportfigure{<file>}{<width>}: includes <file> if it exists, otherwise
+% draws a placeholder box of the same width showing the expected path.
+\newcommand{\reportfigure}[2]{%
+  \IfFileExists{#1}{%
+    \includegraphics[width=#2]{#1}%
+  }{%
+    \fbox{\parbox[c][3cm][c]{\dimexpr #2-2\fboxsep-2\fboxrule\relax}{%
+      \centering\small\ttfamily missing: \detokenize{#1}}}%
+  }%
+}
+
+\title{ML4H Project 2: PhysioNet 2012 ICU Mortality Prediction (Task 4)}
+\author{Pengfei Li, Wayne Zeng\\ \small course\_gpu\_04}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+% =====================================================================
+\section{Idea and Motivation}
+% Q: Which track did you choose (Track A: time-series model, Track B: tabular
+%    foundation model, Track C: leakage-free ensemble, or a combination)?
+% Q: What do you expect your model to capture that the tabular baselines
+%    (Logistic Regression, ResNet, XGBoost) cannot? Why do you expect it to
+%    improve PR-AUC on sparse (~80% missing), imbalanced (~14% mortality)
+%    48-hour ICU records?
+
+TODO: State the chosen track, core idea, and motivation of your Task 4 model.
+
+% =====================================================================
+\section{Pipeline and Leakage Prevention}
+
+\paragraph{Data representation and missing values.}
+% Q: How are the static descriptors (Age, Gender, Height, Weight, ICUType) and
+%    the temporal data (48h x 35 variables from task0_raw_arrays.npz, or the
+%    358 tabular features from task0_tabular_dataset.npz) used and combined?
+% Q: How are missing values handled (e.g., imputation method, missingness mask,
+%    time since last measurement)? Why does missingness carry signal here?
+
+TODO: Describe how static and temporal features are preprocessed, combined, and how missing values are handled.
+
+\paragraph{Model configuration and hyperparameter selection.}
+% Q: What is the model architecture / foundation model / ensemble design?
+% Q: How were the hyperparameters chosen (grid, validation criterion, early
+%    stopping)? If Track B: how were context rows and features selected?
+%    If Track C: how were ensemble members and blending/stacking weights chosen?
+
+TODO: Describe the model configuration, fixed settings, and hyperparameter / context / ensemble selection procedure.
+
+\paragraph{Evaluation protocol and leakage prevention.}
+% Q: Confirm use of the shared 10-fold stratified split (get_split(k): fold k
+%    test, fold (k+1) mod 10 validation, remaining 8 folds train).
+% Q: List every fitted object (imputer, scaler, feature selector, model weights,
+%    early stopping, context subsample, ensemble weights, ...) and explain how
+%    all were fitted strictly on train/val only, keeping test fold k untouched
+%    until final evaluation.
+% Q: (If Track C) How did you address optimism of validation-fold predictions?
+
+TODO: Explain the leakage-free protocol and confirm that test fold $k$ was used only once to report final PR-AUC.
+
+% =====================================================================
+\section{Results}
+% Evidence: output/task1_logreg.json, output/task2_resnet.json,
+%           output/task3_xgboost.json, output/task4_<name>.json
+% Q: Report mean +/- std (ddof=1) of test PR-AUC over the 10 outer folds for
+%    all three tuned baselines and your Task 4 model, together with paired
+%    differences (Task 4 minus baseline) and folds won (out of 10).
+
+Table~\ref{tab:results} summarises the 10-fold test PR-AUC of all baselines and our Task 4 model, and Figure~\ref{fig:results} visualises TODO: describe what the figure shows (e.g., per-fold test PR-AUC or paired differences across the 10 outer folds).
+
+\begin{table}[htbp]
+  \centering
+  \caption{10-fold test PR-AUC (mean $\pm$ std, ddof=1) on PhysioNet 2012, paired differences (Task 4 minus baseline), and outer folds won.}
+  \label{tab:results}
+  \begin{tabular}{lccc}
+    \toprule
+    Model & Test PR-AUC (mean $\pm$ std) & Paired diff. (Task 4 $-$ baseline) & Folds won \\
+    \midrule
+    Task 1: Logistic Regression (tuned) & -- $\pm$ -- & -- $\pm$ -- & -- / 10 \\
+    Task 2: ResNet (tuned)              & -- $\pm$ -- & -- $\pm$ -- & -- / 10 \\
+    Task 3: XGBoost (tuned)             & -- $\pm$ -- & -- $\pm$ -- & -- / 10 \\
+    \midrule
+    % Task 4: <Model name> (default)    & -- $\pm$ -- & -- & -- \\
+    Task 4: TODO (final)                & -- $\pm$ -- & --- & --- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \reportfigure{figures/task4_results.png}{0.75\linewidth}
+  \caption{TODO: e.g., Per-fold test PR-AUC (or paired differences vs.\ tuned baselines) across the 10 outer folds.}
+  \label{fig:results}
+\end{figure}
+
+% =====================================================================
+\section{Analysis, Ablation, and Limitations}
+
+\paragraph{Baseline comparison and noise analysis.}
+% Q: Does your model beat all three baselines? Is the paired improvement larger
+%    than the fold-to-fold standard deviation (noise), or smaller than noise?
+%    Report honestly if the difference is within noise or if a baseline wins.
+
+TODO: Discuss whether Task 4 beats Logistic Regression, ResNet, and XGBoost, and whether any gain exceeds fold-to-fold noise.
+
+\paragraph{Ablation study.}
+% Q: Ablate at least one design choice (e.g., with/without imputation,
+%    with/without missingness mask, with/without static features, context size
+%    for a foundation model, or individual ensemble members). What does it show?
+
+Table~\ref{tab:ablation} reports the ablation of TODO: specify the ablated design choice(s).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Ablation study on the same 10 outer folds (test PR-AUC, mean $\pm$ std).}
+  \label{tab:ablation}
+  \begin{tabular}{llcc}
+    \toprule
+    Variant & Change & Test PR-AUC (mean $\pm$ std) & Diff.\ vs.\ full \\
+    \midrule
+    Full model   & TODO: full Task 4 configuration & -- $\pm$ -- & --- \\
+    Ablation 1   & TODO: e.g., without mask / static / component & -- $\pm$ -- & -- $\pm$ -- \\
+    % Ablation 2 & TODO: optional second ablation & -- $\pm$ -- & -- $\pm$ -- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+TODO: Interpret the ablation results and explain which component(s) mattered most.
+
+\paragraph{Failure modes and limitations.}
+% Q: What are the main failure modes or limitations of your approach (e.g.,
+%    ~80% temporal sparsity, irregular sampling, ~14% class imbalance,
+%    memory/context limits, validation optimism, or remaining error cases)?
+
+TODO: Discuss the main failure modes and limitations of your model.
+
+% =====================================================================
+\section{Compute Cost}
+% Q: Compare training and inference wall-clock time and hardware (CPU/GPU,
+%    sciCORE resources) against Task 3 XGBoost. Is any PR-AUC gain worth the
+%    additional compute cost?
+
+Table~\ref{tab:compute} compares the compute cost of our Task 4 model against the Task 3 XGBoost baseline.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Compute cost comparison over the full 10-fold evaluation.}
+  \label{tab:compute}
+  \begin{tabular}{lllll}
+    \toprule
+    Model & Hardware & Train time & Inference time & Notes \\
+    \midrule
+    Task 3: XGBoost (tuned) & -- & -- & -- & -- \\
+    Task 4: TODO (final)    & -- & -- & -- & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+TODO: Summarise the compute trade-off relative to XGBoost.
+
+% =====================================================================
+% \begingroup
+% \footnotesize
+% \begin{thebibliography}{9}
+% \setlength{\itemsep}{0pt}
+% \bibitem{example2024} A. Author et al. \emph{Paper Title}. Venue, 2024. \url{https://arxiv.org/abs/xxxx.xxxxx}.
+% \end{thebibliography}
+% \endgroup
+
+\end{document}

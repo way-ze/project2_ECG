@@ -1,0 +1,18 @@
+[project]
+name = "ml4h-project2"
+version = "0.1.0"
+description = "ML4H Project 2 — PhysioNet 2012 ICU Mortality Prediction"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "ipykernel>=7.4.0",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "pandas>=3.1.1",
+    "rtdl-revisiting-models>=0.0.2",
+    "scikit-learn>=1.9.1",
+    "scipy>=1.18.1",
+    "torch>=2.15.0",
+    "tqdm>=4.70.1",
+    "xgboost>=3.4.1",
+]

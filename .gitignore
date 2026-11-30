@@ -1,0 +1,17 @@
+# Data
+data/
+extracts/
+output/*.npz
+
+# Python / environments
+.venv/
+ml4h_p2/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+
+# agentic stuff
+AGENTS.md

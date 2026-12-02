@@ -1,0 +1,32 @@
+Job ID   : 35146698
+Node     : sgq02
+Started  : Wed Dec  2 15:32:24 CET 2026
+Workdir  : /scicore/home/s-gpu-course/course_gpu_04/2026_ML4H_Project_02
+Visible GPUs: 1  allocated: 1  CUDA_VISIBLE_DEVICES(slurm): 0
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/bin/python
+torch cuda:0 -> NVIDIA L40S, bus 0xe1, 43.9/44.4 GiB free
+Device: cuda
+GPU: NVIDIA L40S
+Config: folds=10/10, max_epochs=200, patience=15, batch_size=256, seed=42
+Loaded X (12000, 358), y (12000,), NaN frac=0.248, mortality=0.1422
+[  94.3s] fold 0 ( 93.6s) | default test=0.5727 (ep 9) | tuned test=0.5767 (val=0.5844, ep 4, lr=6.0e-04, wd=5.0e-06)
+[ 112.1s] fold 1 ( 17.8s) | default test=0.5875 (ep 4) | tuned test=0.5875 (val=0.5529, ep 4, lr=3.0e-04, wd=5.0e-06)
+[ 133.5s] fold 2 ( 21.4s) | default test=0.5107 (ep 6) | tuned test=0.5107 (val=0.5458, ep 6, lr=3.0e-04, wd=5.0e-06)
+[ 154.2s] fold 3 ( 20.7s) | default test=0.5190 (ep 2) | tuned test=0.5229 (val=0.5524, ep 2, lr=6.0e-04, wd=5.0e-06)
+[ 175.6s] fold 4 ( 21.4s) | default test=0.5258 (ep 3) | tuned test=0.5452 (val=0.6118, ep 11, lr=1.5e-04, wd=5.0e-06)
+[ 196.1s] fold 5 ( 20.5s) | default test=0.5907 (ep 3) | tuned test=0.5818 (val=0.5032, ep 3, lr=6.0e-04, wd=5.0e-06)
+[ 218.9s] fold 6 ( 22.8s) | default test=0.4824 (ep 5) | tuned test=0.4712 (val=0.5935, ep 13, lr=1.5e-04, wd=5.0e-06)
+[ 240.3s] fold 7 ( 21.4s) | default test=0.5766 (ep 3) | tuned test=0.5938 (val=0.6256, ep 12, lr=1.5e-04, wd=5.0e-06)
+[ 262.0s] fold 8 ( 21.8s) | default test=0.6013 (ep 5) | tuned test=0.5957 (val=0.5567, ep 10, lr=1.5e-04, wd=5.0e-06)
+[ 284.1s] fold 9 ( 22.1s) | default test=0.5465 (ep 5) | tuned test=0.5563 (val=0.5872, ep 12, lr=1.5e-04, wd=5.0e-06)
+
+Saved report to output/task2_resnet.json
+Saved per-fold predictions to output/task2_resnet_preds.npz
+
+=== Summary ===
+Default ResNet : 0.5513 +/- 0.0402
+Tuned ResNet   : 0.5542 +/- 0.0415
+Tuned - default           : +0.0029 +/- 0.0103 (won 5/10 folds)
+Tuned - task1_logreg_tuned: +0.0065 +/- 0.0309 (won 6/10 folds)
+Total elapsed  : 284.3s
+Finished : Wed Dec  2 15:43:07 CET 2026

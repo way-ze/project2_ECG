@@ -37,10 +37,11 @@ if [ "$N_VISIBLE" -gt "$N_ALLOC" ]; then
     echo "Unconstrained node: overriding CUDA_VISIBLE_DEVICES=$CUDA_VISIBLE_DEVICES"
 fi
 
-# Activate the course conda environment
-# module load Miniconda3
-eval "$(conda shell.bash hook)"
-conda activate physionet2012
+# Activate the conda environment (temporarily disable `set -u` for conda's hooks)
+set +u
+source "$HOME/miniconda3/etc/profile.d/conda.sh"
+conda activate ground
+set -u
 
 which python
 

@@ -1,0 +1,338 @@
+{
+  "task": "task4",
+  "model": "Track C: unweighted mean of the predicted probabilities of the tuned ResNet (task 2) and the tuned XGBoost (task 3), same outer folds, nothing fitted",
+  "metric": "test PR-AUC",
+  "n_folds": 10,
+  "seed": 42,
+  "split": "outer fold k = test, fold (k + 1) % 10 = validation, the 8 other folds = train",
+  "fixed_config": {
+    "members": {
+      "task2_resnet": {
+        "predictions": "output/task2_resnet_preds.npz",
+        "results": "output/task2_resnet.json"
+      },
+      "task3_xgboost": {
+        "predictions": "output/task3_xgboost_preds.npz",
+        "results": "output/task3_xgboost.json"
+      }
+    },
+    "rule": "mean of probabilities",
+    "weights": "equal (not fitted)"
+  },
+  "default_hp": {},
+  "final": {
+    "test_pr_auc": [
+      0.5807415219059199,
+      0.6003921795397884,
+      0.5334624059178643,
+      0.5806214867474757,
+      0.5936879545562865,
+      0.5823430461640137,
+      0.4969300073828974,
+      0.6289942544430206,
+      0.6137945949010247,
+      0.5871462298466148
+    ],
+    "mean": 0.5798113681404906,
+    "std": 0.038397370834047456
+  },
+  "paired_diff_final_minus": {
+    "task1_logreg_tuned": {
+      "mean": 0.03208063198675712,
+      "std": 0.03403232670152737,
+      "folds_won": 8
+    },
+    "task2_resnet_tuned": {
+      "mean": 0.025620382326185916,
+      "std": 0.018244319254583884,
+      "folds_won": 10
+    },
+    "task3_xgboost_tuned": {
+      "mean": 0.02092122115942177,
+      "std": 0.010598934946020716,
+      "folds_won": 10
+    }
+  },
+  "ablations": {
+    "rank_mean": {
+      "test_pr_auc": [
+        0.5887770686156707,
+        0.5932956148247647,
+        0.5349649790579145,
+        0.5797389914005495,
+        0.5871187375427522,
+        0.5894364469000088,
+        0.5003941191700673,
+        0.6258248437293942,
+        0.6232428368967746,
+        0.5887661148462677
+      ],
+      "mean": 0.5811559752984164,
+      "std": 0.037700857619336586,
+      "paired_diff_minus_final": {
+        "mean": 0.0013446071579258257,
+        "std": 0.005843301642874109,
+        "folds_won": 6
+      }
+    },
+    "val_fitted_blend": {
+      "test_pr_auc": [
+        0.5805820740312787,
+        0.6009365320124225,
+        0.5303067362456556,
+        0.5784245996632708,
+        0.5936879545562865,
+        0.5877334464254634,
+        0.49298278174351334,
+        0.6289942544430206,
+        0.6131191278348576,
+        0.5868919672699402
+      ],
+      "mean": 0.5793659474225709,
+      "std": 0.039819781071754275,
+      "weight_grid_task2_resnet": [
+        0.0,
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.4,
+        0.45,
+        0.5,
+        0.55,
+        0.6,
+        0.65,
+        0.7,
+        0.75,
+        0.8,
+        0.85,
+        0.9,
+        0.95,
+        1.0
+      ],
+      "paired_diff_minus_final": {
+        "mean": -0.0004454207179196812,
+        "std": 0.0025447161261182424,
+        "folds_won": 2
+      },
+      "mean_gain_over_mean_on_val": 0.0018697795789090477,
+      "mean_gain_over_mean_on_test": -0.0004454207179196812
+    },
+    "spearman_test_members": {
+      "per_fold": [
+        0.85563242057807,
+        0.8821787183223367,
+        0.8636825650573369,
+        0.8871274285607141,
+        0.8349386819625199,
+        0.8443745794267914,
+        0.8473295606455283,
+        0.8653823509599661,
+        0.880402396112775,
+        0.8687341102320211
+      ],
+      "mean": 0.8629782811858059
+    }
+  },
+  "compute": {
+    "members": {
+      "task2_resnet": {
+        "seconds": 284.3,
+        "hardware": "1x NVIDIA L40S",
+        "log": "log/task2_resnet_35146698.out"
+      },
+      "task3_xgboost": {
+        "seconds": 216.9,
+        "hardware": "CPU (4 cores; XGBoost fell back from GPU)",
+        "log": "log/task3_xgboost_35167861.out"
+      }
+    },
+    "total_seconds": 506.8861670017243,
+    "ensembling_seconds": 5.686167001724243
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "config": {
+        "members": [
+          "task2_resnet",
+          "task3_xgboost"
+        ],
+        "rule": "mean of probabilities"
+      },
+      "val_pr_auc": 0.6201302552946334,
+      "test_pr_auc": 0.5807415219059199,
+      "ablation": {
+        "rank_mean_test_pr_auc": 0.5887770686156707,
+        "val_blend_weight_task2_resnet": 0.45,
+        "val_blend_test_pr_auc": 0.5805820740312787,
+        "spearman_test": 0.85563242057807
+      }
+    },
+    {
+      "fold": 1,
+      "config": {
+        "members": [
+          "task2_resnet",
+          "task3_xgboost"
+        ],
+        "rule": "mean of probabilities"
+      },
+      "val_pr_auc": 0.5581229566854795,
+      "test_pr_auc": 0.6003921795397884,
+      "ablation": {
+        "rank_mean_test_pr_auc": 0.5932956148247647,
+        "val_blend_weight_task2_resnet": 0.65,
+        "val_blend_test_pr_auc": 0.6009365320124225,
+        "spearman_test": 0.8821787183223367
+      }
+    },
+    {
+      "fold": 2,
+      "config": {
+        "members": [
+          "task2_resnet",
+          "task3_xgboost"
+        ],
+        "rule": "mean of probabilities"
+      },
+      "val_pr_auc": 0.599422140072988,
+      "test_pr_auc": 0.5334624059178643,
+      "ablation": {
+        "rank_mean_test_pr_auc": 0.5349649790579145,
+        "val_blend_weight_task2_resnet": 0.3,
+        "val_blend_test_pr_auc": 0.5303067362456556,
+        "spearman_test": 0.8636825650573369
+      }
+    },
+    {
+      "fold": 3,
+      "config": {
+        "members": [
+          "task2_resnet",
+          "task3_xgboost"
+        ],
+        "rule": "mean of probabilities"
+      },
+      "val_pr_auc": 0.6040243675462375,
+      "test_pr_auc": 0.5806214867474757,
+      "ablation": {
+        "rank_mean_test_pr_auc": 0.5797389914005495,
+        "val_blend_weight_task2_resnet": 0.2,
+        "val_blend_test_pr_auc": 0.5784245996632708,
+        "spearman_test": 0.8871274285607141
+      }
+    },
+    {
+      "fold": 4,
+      "config": {
+        "members": [
+          "task2_resnet",
+          "task3_xgboost"
+        ],
+        "rule": "mean of probabilities"
+      },
+      "val_pr_auc": 0.6303034884935651,
+      "test_pr_auc": 0.5936879545562865,
+      "ablation": {
+        "rank_mean_test_pr_auc": 0.5871187375427522,
+        "val_blend_weight_task2_resnet": 0.5,
+        "val_blend_test_pr_auc": 0.5936879545562865,
+        "spearman_test": 0.8349386819625199
+      }
+    },
+    {
+      "fold": 5,
+      "config": {
+        "members": [
+          "task2_resnet",
+          "task3_xgboost"
+        ],
+        "rule": "mean of probabilities"
+      },
+      "val_pr_auc": 0.5228759582985739,
+      "test_pr_auc": 0.5823430461640137,
+      "ablation": {
+        "rank_mean_test_pr_auc": 0.5894364469000088,
+        "val_blend_weight_task2_resnet": 0.65,
+        "val_blend_test_pr_auc": 0.5877334464254634,
+        "spearman_test": 0.8443745794267914
+      }
+    },
+    {
+      "fold": 6,
+      "config": {
+        "members": [
+          "task2_resnet",
+          "task3_xgboost"
+        ],
+        "rule": "mean of probabilities"
+      },
+      "val_pr_auc": 0.6076422075965914,
+      "test_pr_auc": 0.4969300073828974,
+      "ablation": {
+        "rank_mean_test_pr_auc": 0.5003941191700673,
+        "val_blend_weight_task2_resnet": 0.65,
+        "val_blend_test_pr_auc": 0.49298278174351334,
+        "spearman_test": 0.8473295606455283
+      }
+    },
+    {
+      "fold": 7,
+      "config": {
+        "members": [
+          "task2_resnet",
+          "task3_xgboost"
+        ],
+        "rule": "mean of probabilities"
+      },
+      "val_pr_auc": 0.6538758538821499,
+      "test_pr_auc": 0.6289942544430206,
+      "ablation": {
+        "rank_mean_test_pr_auc": 0.6258248437293942,
+        "val_blend_weight_task2_resnet": 0.5,
+        "val_blend_test_pr_auc": 0.6289942544430206,
+        "spearman_test": 0.8653823509599661
+      }
+    },
+    {
+      "fold": 8,
+      "config": {
+        "members": [
+          "task2_resnet",
+          "task3_xgboost"
+        ],
+        "rule": "mean of probabilities"
+      },
+      "val_pr_auc": 0.5964291636798765,
+      "test_pr_auc": 0.6137945949010247,
+      "ablation": {
+        "rank_mean_test_pr_auc": 0.6232428368967746,
+        "val_blend_weight_task2_resnet": 0.35,
+        "val_blend_test_pr_auc": 0.6131191278348576,
+        "spearman_test": 0.880402396112775
+      }
+    },
+    {
+      "fold": 9,
+      "config": {
+        "members": [
+          "task2_resnet",
+          "task3_xgboost"
+        ],
+        "rule": "mean of probabilities"
+      },
+      "val_pr_auc": 0.6025868729234144,
+      "test_pr_auc": 0.5871462298466148,
+      "ablation": {
+        "rank_mean_test_pr_auc": 0.5887661148462677,
+        "val_blend_weight_task2_resnet": 0.55,
+        "val_blend_test_pr_auc": 0.5868919672699402,
+        "spearman_test": 0.8687341102320211
+      }
+    }
+  ]
+}

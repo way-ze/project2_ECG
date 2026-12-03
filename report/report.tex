@@ -40,55 +40,43 @@
 
 % =====================================================================
 \section{Idea and Motivation}
-% Q: Which track did you choose (Track A: time-series model, Track B: tabular
-%    foundation model, Track C: leakage-free ensemble, or a combination)?
-% Q: What do you expect your model to capture that the tabular baselines
-%    (Logistic Regression, ResNet, XGBoost) cannot? Why do you expect it to
-%    improve PR-AUC on sparse (~80% missing), imbalanced (~14% mortality)
-%    48-hour ICU records?
-
-TODO: State the chosen track, core idea, and motivation of your Task 4 model.
+We follow \textbf{Track C}: a leakage-free ensemble of the tuned models of Tasks~2 and~3.
+The ResNet~\cite{gorishniy2021} and XGBoost~\cite{chen2016} see the same 358 tabular features but
+learn very different functions: smooth, globally coupled decision functions on imputed and standardised inputs versus axis-aligned piecewise-constant
+splits with native handling of missing values. Their errors should therefore be only partly correlated, and averaging their predicted
+probabilities should rank the patients better than either model alone. We expect no new clinical signal: the gain, if any, comes from
+reducing the variance of the individual models, at the price of training two models instead of one.
+% TODO (Exp. 2): one sentence on the multi-seed experiment (is the gain due to model diversity or just to averaging?).
 
 % =====================================================================
 \section{Pipeline and Leakage Prevention}
 
 \paragraph{Data representation and missing values.}
-% Q: How are the static descriptors (Age, Gender, Height, Weight, ICUType) and
-%    the temporal data (48h x 35 variables from task0_raw_arrays.npz, or the
-%    358 tabular features from task0_tabular_dataset.npz) used and combined?
-% Q: How are missing values handled (e.g., imputation method, missingness mask,
-%    time since last measurement)? Why does missingness carry signal here?
-
-TODO: Describe how static and temporal features are preprocessed, combined, and how missing values are handled.
+Both members use the tabular dataset of Task~0 (\texttt{task0\_tabular\_dataset.npz}: 5 static descriptors and summary statistics, trajectories and
+missingness counts of the 35 temporal variables, 358 features), exactly as in Tasks~2 and~3. The ResNet uses median imputation and standardisation
+fitted on the 8 training folds; XGBoost uses the raw features and learns a default direction for missing values at each split.
+Missingness is informative (sicker patients are measured more often) and enters both models through the missingness-count features.
 
 \paragraph{Model configuration and hyperparameter selection.}
-% Q: What is the model architecture / foundation model / ensemble design?
-% Q: How were the hyperparameters chosen (grid, validation criterion, early
-%    stopping)? If Track B: how were context rows and features selected?
-%    If Track C: how were ensemble members and blending/stacking weights chosen?
-
-TODO: Describe the model configuration, fixed settings, and hyperparameter / context / ensemble selection procedure.
+The members are the \emph{tuned} models of Tasks~2 and~3, unchanged: in outer fold $k$ each one is trained on the 8 training folds with the
+$(\text{lr}, \text{weight decay})$ pair selected on validation fold $k{+}1$ from the $3\times3$ grid, and early-stopped on the same validation fold.
+The scripts of Tasks~2 and~3 save the validation and test probabilities of the selected model of every fold. The ensemble is the
+\textbf{unweighted mean of the two predicted probabilities}. The members and the combination rule were fixed before any ensemble score was
+computed, and nothing is fitted at the ensemble level.
 
 \paragraph{Evaluation protocol and leakage prevention.}
-% Q: Confirm use of the shared 10-fold stratified split (get_split(k): fold k
-%    test, fold (k+1) mod 10 validation, remaining 8 folds train).
-% Q: List every fitted object (imputer, scaler, feature selector, model weights,
-%    early stopping, context subsample, ensemble weights, ...) and explain how
-%    all were fitted strictly on train/val only, keeping test fold k untouched
-%    until final evaluation.
-% Q: (If Track C) How did you address optimism of validation-fold predictions?
-
-TODO: Explain the leakage-free protocol and confirm that test fold $k$ was used only once to report final PR-AUC.
+We use the shared split (\texttt{StratifiedKFold(10, shuffle=True, random\_state=42)}, \texttt{get\_split(k)}: test fold $k$, validation fold
+$(k{+}1) \bmod 10$, 8 training folds). The fitted objects are the imputer and scaler (training folds), the network weights and trees (training
+folds), the number of epochs / trees and the hyperparameters (validation fold); the ensemble itself has no parameters. Before averaging, the
+script asserts that both prediction files contain the same patients and the same validation / test indices as \texttt{get\_split(k)}, and that
+the per-fold test PR-AUC recomputed from the saved probabilities equals the tuned scores reported in Tasks~2 and~3. The test fold $k$ is thus
+used once, to report. The validation predictions are optimistic (the validation fold already chose the hyperparameters and the stopping point), which is
+why we do not fit blending weights on them; the ablation below measures this optimism.
 
 % =====================================================================
 \section{Results}
-% Evidence: output/task1_logreg.json, output/task2_resnet.json,
-%           output/task3_xgboost.json, output/task4_<name>.json
-% Q: Report mean +/- std (ddof=1) of test PR-AUC over the 10 outer folds for
-%    all three tuned baselines and your Task 4 model, together with paired
-%    differences (Task 4 minus baseline) and folds won (out of 10).
-
-Table~\ref{tab:results} summarises the 10-fold test PR-AUC of all baselines and our Task 4 model, and Figure~\ref{fig:results} visualises TODO: describe what the figure shows (e.g., per-fold test PR-AUC or paired differences across the 10 outer folds).
+Table~\ref{tab:results} summarises the 10-fold test PR-AUC of the baselines and of the ensemble; Figure~\ref{fig:results} shows the per-fold
+scores. The ensemble reaches $0.580 \pm 0.038$ and is better than both of its members in \emph{every} outer fold.
 
 \begin{table}[htbp]
   \centering
@@ -98,20 +86,21 @@ Table~\ref{tab:results} summarises the 10-fold test PR-AUC of all baselines and 
     \toprule
     Model & Test PR-AUC (mean $\pm$ std) & Paired diff. (Task 4 $-$ baseline) & Folds won \\
     \midrule
-    Task 1: Logistic Regression (tuned) & -- $\pm$ -- & -- $\pm$ -- & -- / 10 \\
-    Task 2: ResNet (tuned)              & -- $\pm$ -- & -- $\pm$ -- & -- / 10 \\
-    Task 3: XGBoost (tuned)             & -- $\pm$ -- & -- $\pm$ -- & -- / 10 \\
+    Task 1: Logistic Regression (tuned) & $0.548 \pm 0.031$ & $+0.032 \pm 0.034$ & 8 / 10 \\
+    Task 2: ResNet (tuned)              & $0.554 \pm 0.042$ & $+0.026 \pm 0.018$ & 10 / 10 \\
+    Task 3: XGBoost (tuned)             & $0.559 \pm 0.033$ & $+0.021 \pm 0.011$ & 10 / 10 \\
     \midrule
-    % Task 4: <Model name> (default)    & -- $\pm$ -- & -- & -- \\
-    Task 4: TODO (final)                & -- $\pm$ -- & --- & --- \\
+    Task 4: ResNet + XGBoost, mean of probabilities & $\mathbf{0.580 \pm 0.038}$ & --- & --- \\
+    % TODO (Exp. 2): multi-seed ensemble row
     \bottomrule
   \end{tabular}
 \end{table}
 
 \begin{figure}[htbp]
   \centering
-  \reportfigure{figures/task4_results.png}{0.75\linewidth}
-  \caption{TODO: e.g., Per-fold test PR-AUC (or paired differences vs.\ tuned baselines) across the 10 outer folds.}
+  \reportfigure{figures/task4_results.png}{0.55\linewidth}
+  \caption{Per-fold test PR-AUC of the three tuned baselines and of the ensemble (grey: one line per outer fold; red: mean $\pm$ std over folds).
+  The fold-to-fold spread is larger than the gain, but the gain is consistent within each fold.}
   \label{fig:results}
 \end{figure}
 
@@ -119,74 +108,81 @@ Table~\ref{tab:results} summarises the 10-fold test PR-AUC of all baselines and 
 \section{Analysis, Ablation, and Limitations}
 
 \paragraph{Baseline comparison and noise analysis.}
-% Q: Does your model beat all three baselines? Is the paired improvement larger
-%    than the fold-to-fold standard deviation (noise), or smaller than noise?
-%    Report honestly if the difference is within noise or if a baseline wins.
-
-TODO: Discuss whether Task 4 beats Logistic Regression, ResNet, and XGBoost, and whether any gain exceeds fold-to-fold noise.
+The mean gain over the best baseline, XGBoost, ($+0.021$) is \emph{smaller} than the fold-to-fold standard deviation of the scores ($\approx 0.03$--$0.04$),
+so the error bars of Figure~\ref{fig:results} overlap: most of that spread comes from the difficulty of each test fold (e.g.\ fold~6 is the hardest
+fold for all models). The paired differences remove this fold effect: against XGBoost and the ResNet the gain is about twice its standard deviation and
+positive in 10/10 folds (sign test $p \approx 0.002$; paired $t \approx 6.2$). These tests are optimistic, because the training sets of the 10 folds
+overlap by $7/8$ and the folds are not independent. We therefore read the result as a \emph{small but very consistent} improvement over the ResNet and
+XGBoost. Against logistic regression the gain is about the size of its standard deviation (8/10 folds) and is weaker evidence.
 
 \paragraph{Ablation study.}
-% Q: Ablate at least one design choice (e.g., with/without imputation,
-%    with/without missingness mask, with/without static features, context size
-%    for a foundation model, or individual ensemble members). What does it show?
-
-Table~\ref{tab:ablation} reports the ablation of TODO: specify the ablated design choice(s).
+Table~\ref{tab:ablation} ablates the members and the combination rule. Each member alone loses about $0.02$--$0.03$. A rank average (only the
+ordering matters for PR-AUC) gives the same result as the probability average, so the rule does not matter. Fitting a blend weight
+$w \cdot p_\text{ResNet} + (1-w)\, p_\text{XGB}$ on the validation fold (grid of 21 values) increases the validation PR-AUC by $+0.0019$ over the plain mean
+but changes the test PR-AUC by $-0.0004$; the selected weight jumps between $0.20$ and $0.65$ across folds. This is the optimism of the validation fold,
+measured: the extra degree of freedom fits noise of the 1\,200 validation patients and does not transfer. The two members agree strongly on the ranking
+of the patients (mean Spearman $\rho = 0.86$ of the test predictions), but the remaining disagreement is enough for the average to beat both.
+% TODO (Exp. 2): add rows for the seed ensembles / compute-matched comparison.
 
 \begin{table}[htbp]
   \centering
-  \caption{Ablation study on the same 10 outer folds (test PR-AUC, mean $\pm$ std).}
+  \caption{Ablation study on the same 10 outer folds (test PR-AUC, mean $\pm$ std; difference = variant $-$ full model, paired over folds, with folds won).}
   \label{tab:ablation}
   \begin{tabular}{llcc}
     \toprule
     Variant & Change & Test PR-AUC (mean $\pm$ std) & Diff.\ vs.\ full \\
     \midrule
-    Full model   & TODO: full Task 4 configuration & -- $\pm$ -- & --- \\
-    Ablation 1   & TODO: e.g., without mask / static / component & -- $\pm$ -- & -- $\pm$ -- \\
-    % Ablation 2 & TODO: optional second ablation & -- $\pm$ -- & -- $\pm$ -- \\
+    Full model   & ResNet + XGBoost, mean of probabilities & $0.580 \pm 0.038$ & --- \\
+    ResNet only  & drop XGBoost                             & $0.554 \pm 0.042$ & $-0.026 \pm 0.018$ (0/10) \\
+    XGBoost only & drop ResNet                              & $0.559 \pm 0.033$ & $-0.021 \pm 0.011$ (0/10) \\
+    Rank mean    & average of ranks instead of probabilities & $0.581 \pm 0.038$ & $+0.0013 \pm 0.0058$ (6/10) \\
+    Val. blend   & weight $w$ fitted on the validation fold  & $0.579 \pm 0.040$ & $-0.0004 \pm 0.0025$ (2/10) \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-TODO: Interpret the ablation results and explain which component(s) mattered most.
-
 \paragraph{Failure modes and limitations.}
-% Q: What are the main failure modes or limitations of your approach (e.g.,
-%    ~80% temporal sparsity, irregular sampling, ~14% class imbalance,
-%    memory/context limits, validation optimism, or remaining error cases)?
-
-TODO: Discuss the main failure modes and limitations of your model.
+(i) The ensemble costs about $2.3\times$ the compute of XGBoost (Section~\ref{sec:compute}); its baselines are \emph{single} models, so part of the
+gain may come from averaging two models rather than from their diversity.
+% TODO (Exp. 2): replace by what the multi-seed experiment shows.
+(ii) Both members see the same hand-made features, so the ensemble cannot recover temporal information that Task~0 discarded; errors shared by
+both members (e.g.\ fold~6) remain. (iii) Logistic regression is not a member, because Task~1 did not save its predictions. (iv) All numbers come from one
+fixed 10-fold split; the fold-to-fold variation dominates the mean differences, and the paired statistics assume more independence than the folds have.
 
 % =====================================================================
-\section{Compute Cost}
-% Q: Compare training and inference wall-clock time and hardware (CPU/GPU,
-%    sciCORE resources) against Task 3 XGBoost. Is any PR-AUC gain worth the
-%    additional compute cost?
-
-Table~\ref{tab:compute} compares the compute cost of our Task 4 model against the Task 3 XGBoost baseline.
+\section{Compute Cost}\label{sec:compute}
+Table~\ref{tab:compute} compares the compute cost with the Task~3 XGBoost. All times are wall-clock times of the full 10-fold slurm runs on sciCORE, including the
+$3\times3$ hyperparameter grid (90 fits per model) and inference on the validation and test folds.
 
 \begin{table}[htbp]
   \centering
-  \caption{Compute cost comparison over the full 10-fold evaluation.}
+  \caption{Compute cost comparison over the full 10-fold evaluation (wall clock, from the slurm logs).}
   \label{tab:compute}
   \begin{tabular}{lllll}
     \toprule
     Model & Hardware & Train time & Inference time & Notes \\
     \midrule
-    Task 3: XGBoost (tuned) & -- & -- & -- & -- \\
-    Task 4: TODO (final)    & -- & -- & -- & -- \\
+    Task 3: XGBoost (tuned) & CPU, 4 cores$^\dagger$ & 217\,s & included, $<1$\,s/fold & 90 fits \\
+    Task 4: ResNet + XGBoost & 1$\times$ L40S (ResNet) + CPU (XGB) & 284\,s + 217\,s = 501\,s & included & + 6\,s ensembling job \\
     \bottomrule
   \end{tabular}
+
+  \smallskip
+  {\footnotesize $^\dagger$ XGBoost was requested on a GPU node but fell back to the CPU (no GPU visible to XGBoost).}
 \end{table}
 
-TODO: Summarise the compute trade-off relative to XGBoost.
+The ensemble costs about $2.3\times$ the compute of XGBoost alone; combining the saved predictions is negligible. In absolute terms the whole
+evaluation takes under ten minutes, so the consistent $+0.02$ PR-AUC is worth the extra cost here; at deployment time the ensemble needs two
+models to be kept and run instead of one.
 
 % =====================================================================
-% \begingroup
-% \footnotesize
-% \begin{thebibliography}{9}
-% \setlength{\itemsep}{0pt}
-% \bibitem{example2024} A. Author et al. \emph{Paper Title}. Venue, 2024. \url{https://arxiv.org/abs/xxxx.xxxxx}.
-% \end{thebibliography}
-% \endgroup
+\begingroup
+\footnotesize
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\bibitem{gorishniy2021} Y. Gorishniy, I. Rubachev, V. Khrulkov, A. Babenko. \emph{Revisiting Deep Learning Models for Tabular Data}. NeurIPS, 2021.
+\bibitem{chen2016} T. Chen, C. Guestrin. \emph{XGBoost: A Scalable Tree Boosting System}. KDD, 2016.
+\end{thebibliography}
+\endgroup
 
 \end{document}

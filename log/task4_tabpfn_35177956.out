@@ -1,0 +1,31 @@
+Job ID   : 35177956
+Node     : sgq02
+Started  : Thu Dec  3 12:06:16 CET 2026
+Workdir  : /scicore/home/s-gpu-course/course_gpu_04/2026_ML4H_Project_02
+Visible GPUs: 1  allocated: 1  CUDA_VISIBLE_DEVICES(slurm): 0
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/bin/python
+torch cuda:0 -> NVIDIA L40S, bus 0xa1, 43.8/44.4 GiB free
+tabpfn 10.3.0 | torch 2.14.1+cu130 | device: cuda (NVIDIA L40S)
+Config: folds=10/10, n_estimators=auto, max_train_rows=None, fit_mode=fit_preprocessors, seed=42
+Loaded X (12000, 358) (float32), y (12000,), NaN frac=0.248, mortality=0.1422
+[  36.4s] fold 0 ( 36.0s | fit=9.7s, pred=26.1s) | val=0.6243 | test=0.5928
+[  59.1s] fold 1 ( 22.7s | fit=0.4s, pred=22.1s) | val=0.5612 | test=0.6232
+[  81.8s] fold 2 ( 22.7s | fit=0.4s, pred=22.1s) | val=0.5911 | test=0.5565
+[ 104.6s] fold 3 ( 22.8s | fit=0.4s, pred=22.1s) | val=0.5950 | test=0.5772
+[ 127.2s] fold 4 ( 22.7s | fit=0.4s, pred=22.1s) | val=0.6097 | test=0.6069
+[ 149.9s] fold 5 ( 22.6s | fit=0.3s, pred=22.1s) | val=0.5086 | test=0.6119
+[ 172.5s] fold 6 ( 22.6s | fit=0.3s, pred=22.1s) | val=0.6256 | test=0.5074
+[ 195.1s] fold 7 ( 22.7s | fit=0.3s, pred=22.1s) | val=0.6469 | test=0.6235
+[ 217.7s] fold 8 ( 22.6s | fit=0.3s, pred=22.1s) | val=0.6133 | test=0.6339
+[ 240.5s] fold 9 ( 22.8s | fit=0.5s, pred=22.1s) | val=0.6020 | test=0.6229
+
+Saved report to output/task4_tabpfn.json
+Saved per-fold predictions to output/task4_tabpfn_preds.npz
+
+=== Summary ===
+TabPFN 3.5 (final)  : 0.5956 +/- 0.0392
+Final - task1_logreg_tuned  : +0.0479 +/- 0.0334 (won 9/10 folds)
+Final - task2_resnet_tuned  : +0.0414 +/- 0.0157 (won 10/10 folds)
+Final - task3_xgboost_tuned : +0.0367 +/- 0.0178 (won 10/10 folds)
+Total elapsed       : 240.6s
+Finished : Thu Dec  3 12:11:57 CET 2026

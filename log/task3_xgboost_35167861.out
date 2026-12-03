@@ -1,0 +1,33 @@
+Job ID   : 35167861
+Node     : sgq01
+Started  : Thu Dec  3 10:12:22 CET 2026
+Workdir  : /scicore/home/s-gpu-course/course_gpu_04/2026_ML4H_Project_02
+Visible GPUs: 1  allocated: 1  CUDA_VISIBLE_DEVICES(slurm): 0
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/bin/python
+xgboost 3.2.0
+torch cuda:0 -> NVIDIA L40S, bus 0x61, 43.9/44.4 GiB free
+xgboost 3.2.0 | device: cuda
+Config: folds=10/10, max_rounds=1000, patience=50, seed=42
+Loaded X (12000, 358), y (12000,), NaN frac=0.248, mortality=0.1422
+[  23.0s] fold 0 ( 21.2s) | default test=0.5401 (round 141) | tuned test=0.5515 (val=0.6037, round 210, lr=0.3, wd=0.5)
+[  46.8s] fold 1 ( 23.8s) | default test=0.5640 (round 74) | tuned test=0.5693 (val=0.5288, round 91, lr=0.15, wd=1)
+[  68.3s] fold 2 ( 21.5s) | default test=0.5012 (round 121) | tuned test=0.5171 (val=0.5968, round 286, lr=0.15, wd=0.5)
+[  94.4s] fold 3 ( 26.1s) | default test=0.5738 (round 282) | tuned test=0.5685 (val=0.6013, round 182, lr=0.15, wd=1)
+[ 116.7s] fold 4 ( 22.4s) | default test=0.5802 (round 175) | tuned test=0.5837 (val=0.5951, round 90, lr=0.15, wd=1)
+[ 134.8s] fold 5 ( 18.1s) | default test=0.5805 (round 104) | tuned test=0.5530 (val=0.5047, round 140, lr=0.3, wd=2)
+[ 158.0s] fold 6 ( 23.2s) | default test=0.4844 (round 306) | tuned test=0.4918 (val=0.5919, round 296, lr=0.3, wd=0.5)
+[ 178.9s] fold 7 ( 20.8s) | default test=0.5487 (round 11) | tuned test=0.5926 (val=0.6444, round 209, lr=0.15, wd=2)
+[ 197.5s] fold 8 ( 18.6s) | default test=0.5657 (round 63) | tuned test=0.5994 (val=0.5911, round 232, lr=0.3, wd=0.5)
+[ 216.9s] fold 9 ( 19.4s) | default test=0.5545 (round 191) | tuned test=0.5620 (val=0.5761, round 71, lr=0.15, wd=0.5)
+
+Saved report to output/task3_xgboost.json
+Saved per-fold predictions to output/task3_xgboost_preds.npz
+
+=== Summary ===
+Default XGBoost : 0.5493 +/- 0.0328
+Tuned XGBoost   : 0.5589 +/- 0.0332
+Tuned - default           : +0.0096 +/- 0.0196 (won 8/10 folds)
+Tuned - task1_logreg_tuned: +0.0112 +/- 0.0338 (won 7/10 folds)
+Tuned - task2_resnet_tuned: +0.0047 +/- 0.0251 (won 6/10 folds)
+Total elapsed   : 216.9s
+Finished : Thu Dec  3 10:17:13 CET 2026

@@ -1,0 +1,180 @@
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:13:38] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:13:39] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:13:41] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:13:43] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:13:46] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:13:48] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:13:51] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:13:53] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:13:56] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:13:59] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:14:02] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:14:04] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:14:07] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:14:09] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:14:11] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:14:13] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:14:16] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:14:19] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:14:23] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:14:27] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:14:28] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:14:31] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:14:32] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:14:35] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:14:38] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:14:40] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:14:42] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:14:44] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:14:48] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:14:51] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:14:53] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:14:56] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:15:00] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:15:02] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:15:05] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:15:08] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:15:10] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:15:12] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:15:14] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:15:16] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:15:19] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:15:22] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:15:25] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:15:27] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:15:30] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:15:32] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:15:35] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:15:38] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:15:39] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:15:41] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:15:43] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:15:45] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:15:47] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:15:49] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:15:51] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:15:52] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:15:55] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:15:57] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:16:01] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:16:04] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:16:08] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:16:09] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:16:11] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:16:14] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:16:16] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:16:17] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:16:21] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:16:23] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:16:24] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:16:26] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:16:28] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:16:32] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:16:35] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:16:37] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:16:40] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:16:41] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:16:44] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:16:46] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:16:47] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:16:49] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:16:51] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:16:53] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:16:55] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:16:57] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:16:59] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:17:02] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:17:05] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:17:07] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:17:10] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/lib/python3.11/site-packages/xgboost/callback.py:385: UserWarning: [10:17:11] WARNING: /home/task_177928951015616/croot/xgboost-split_1779289553743/work/src/context.cc:207: Device is changed from GPU to CPU as we couldn't find any available GPU on the system.
+  self.starting_round = model.num_boosted_rounds()

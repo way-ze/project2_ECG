@@ -75,19 +75,19 @@ def load_tuned_scores(path):
 
 
 def stratified_subsample(X, y, max_rows, seed):
-    """Stratified subsample of (X, y) to at most max_rows (train-only, for smoke tests or context ablations)."""
+    """Stratified subsample of (X, y) to at most max_rows (train-only, for smoke tests or context ablations).
+
+    Nested: for a fixed seed, the subsample of size n is contained in every subsample of size m > n (one fixed
+    permutation of each class, then a prefix), so a context-size curve varies only the size, not the patients drawn.
+    """
     if max_rows is None or len(y) <= max_rows:
         return X, y
     rng = np.random.default_rng(seed)
-    pos_idx = np.where(y == 1)[0]
-    neg_idx = np.where(y == 0)[0]
-    n_pos = max(1, min(len(pos_idx), int(round(max_rows * y.mean()))))
+    pos_perm = rng.permutation(np.where(y == 1)[0])
+    neg_perm = rng.permutation(np.where(y == 0)[0])
+    n_pos = max(1, min(len(pos_perm), int(round(max_rows * y.mean()))))
     n_neg = max_rows - n_pos
-    chosen = np.concatenate([
-        rng.choice(pos_idx, size=n_pos, replace=False),
-        rng.choice(neg_idx, size=n_neg, replace=False),
-    ])
-    rng.shuffle(chosen)
+    chosen = np.sort(np.concatenate([pos_perm[:n_pos], neg_perm[:n_neg]]))   # keep the original row order
     return X[chosen], y[chosen]
 
 

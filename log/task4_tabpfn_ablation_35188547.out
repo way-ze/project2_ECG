@@ -1,0 +1,113 @@
+Job ID   : 35188547
+Node     : sgq01
+Started  : Thu Dec  3 12:41:00 CET 2026
+Workdir  : /scicore/home/s-gpu-course/course_gpu_04/2026_ML4H_Project_02
+Visible GPUs: 1  allocated: 1  CUDA_VISIBLE_DEVICES(slurm): 0
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/bin/python
+torch cuda:0 -> NVIDIA L40S, bus 0xc1, 43.9/44.4 GiB free
+=== context size 500 rows ===
+tabpfn 10.3.0 | torch 2.14.1+cu130 | device: cuda (NVIDIA L40S)
+Config: folds=10/10, n_estimators=auto, max_train_rows=500, fit_mode=fit_preprocessors, seed=42
+Loaded X (12000, 358) (float32), y (12000,), NaN frac=0.248, mortality=0.1422
+[  16.8s] fold 0 ( 16.5s | fit=9.7s, pred=6.8s) | val=0.5142 | test=0.5111
+[  20.6s] fold 1 (  3.8s | fit=0.3s, pred=3.4s) | val=0.4378 | test=0.5202
+[  24.5s] fold 2 (  3.8s | fit=0.3s, pred=3.4s) | val=0.4375 | test=0.4277
+[  28.4s] fold 3 (  4.0s | fit=0.4s, pred=3.4s) | val=0.5056 | test=0.4294
+[  32.3s] fold 4 (  3.8s | fit=0.3s, pred=3.4s) | val=0.5355 | test=0.5278
+[  36.0s] fold 5 (  3.8s | fit=0.3s, pred=3.4s) | val=0.3748 | test=0.4970
+[  39.8s] fold 6 (  3.8s | fit=0.2s, pred=3.4s) | val=0.4845 | test=0.4033
+[  43.6s] fold 7 (  3.8s | fit=0.2s, pred=3.4s) | val=0.5244 | test=0.4739
+[  47.3s] fold 8 (  3.8s | fit=0.2s, pred=3.4s) | val=0.5115 | test=0.5121
+[  51.3s] fold 9 (  3.9s | fit=0.4s, pred=3.4s) | val=0.4888 | test=0.4731
+
+Saved report to output/task4_tabpfn_ctx500.json
+Saved per-fold predictions to output/task4_tabpfn_ctx500_preds.npz
+
+=== Summary ===
+TabPFN 3.5 (final)  : 0.4776 +/- 0.0440
+Final - task1_logreg_tuned  : -0.0702 +/- 0.0402 (won 0/10 folds)
+Final - task2_resnet_tuned  : -0.0766 +/- 0.0262 (won 0/10 folds)
+Final - task3_xgboost_tuned : -0.0813 +/- 0.0315 (won 0/10 folds)
+Total elapsed       : 51.3s
+=== context size 1000 rows ===
+tabpfn 10.3.0 | torch 2.14.1+cu130 | device: cuda (NVIDIA L40S)
+Config: folds=10/10, n_estimators=auto, max_train_rows=1000, fit_mode=fit_preprocessors, seed=42
+Loaded X (12000, 358) (float32), y (12000,), NaN frac=0.248, mortality=0.1422
+[   5.6s] fold 0 (  5.4s | fit=0.5s, pred=4.9s) | val=0.5380 | test=0.5263
+[  10.3s] fold 1 (  4.7s | fit=0.3s, pred=4.3s) | val=0.4962 | test=0.5567
+[  15.0s] fold 2 (  4.7s | fit=0.3s, pred=4.3s) | val=0.4720 | test=0.4604
+[  19.9s] fold 3 (  4.8s | fit=0.4s, pred=4.3s) | val=0.5530 | test=0.4923
+[  24.6s] fold 4 (  4.7s | fit=0.3s, pred=4.3s) | val=0.5446 | test=0.5412
+[  29.3s] fold 5 (  4.7s | fit=0.3s, pred=4.3s) | val=0.4772 | test=0.5492
+[  34.1s] fold 6 (  4.8s | fit=0.3s, pred=4.4s) | val=0.4965 | test=0.4527
+[  38.7s] fold 7 (  4.6s | fit=0.2s, pred=4.3s) | val=0.5463 | test=0.5089
+[  43.3s] fold 8 (  4.6s | fit=0.2s, pred=4.3s) | val=0.5642 | test=0.5955
+[  48.1s] fold 9 (  4.7s | fit=0.3s, pred=4.3s) | val=0.5114 | test=0.4822
+
+Saved report to output/task4_tabpfn_ctx1000.json
+Saved per-fold predictions to output/task4_tabpfn_ctx1000_preds.npz
+
+=== Summary ===
+TabPFN 3.5 (final)  : 0.5165 +/- 0.0456
+Final - task1_logreg_tuned  : -0.0312 +/- 0.0409 (won 2/10 folds)
+Final - task2_resnet_tuned  : -0.0377 +/- 0.0277 (won 0/10 folds)
+Final - task3_xgboost_tuned : -0.0424 +/- 0.0309 (won 0/10 folds)
+Total elapsed       : 48.1s
+=== context size 2000 rows ===
+tabpfn 10.3.0 | torch 2.14.1+cu130 | device: cuda (NVIDIA L40S)
+Config: folds=10/10, n_estimators=auto, max_train_rows=2000, fit_mode=fit_preprocessors, seed=42
+Loaded X (12000, 358) (float32), y (12000,), NaN frac=0.248, mortality=0.1422
+[   7.8s] fold 0 (  7.6s | fit=0.5s, pred=7.0s) | val=0.5552 | test=0.5634
+[  14.6s] fold 1 (  6.7s | fit=0.3s, pred=6.4s) | val=0.5372 | test=0.5777
+[  21.4s] fold 2 (  6.8s | fit=0.2s, pred=6.5s) | val=0.5202 | test=0.4973
+[  28.3s] fold 3 (  6.9s | fit=0.4s, pred=6.4s) | val=0.5388 | test=0.5218
+[  35.1s] fold 4 (  6.8s | fit=0.3s, pred=6.4s) | val=0.5690 | test=0.5663
+[  41.9s] fold 5 (  6.8s | fit=0.3s, pred=6.4s) | val=0.5069 | test=0.5835
+[  48.7s] fold 6 (  6.8s | fit=0.3s, pred=6.3s) | val=0.5745 | test=0.5079
+[  55.5s] fold 7 (  6.8s | fit=0.3s, pred=6.4s) | val=0.6108 | test=0.5539
+[  62.3s] fold 8 (  6.8s | fit=0.3s, pred=6.4s) | val=0.5883 | test=0.6001
+[  69.2s] fold 9 (  7.0s | fit=0.4s, pred=6.4s) | val=0.5590 | test=0.5495
+
+Saved report to output/task4_tabpfn_ctx2000.json
+Saved per-fold predictions to output/task4_tabpfn_ctx2000_preds.npz
+
+=== Summary ===
+TabPFN 3.5 (final)  : 0.5521 +/- 0.0336
+Final - task1_logreg_tuned  : +0.0044 +/- 0.0325 (won 5/10 folds)
+Final - task2_resnet_tuned  : -0.0021 +/- 0.0207 (won 4/10 folds)
+Final - task3_xgboost_tuned : -0.0068 +/- 0.0247 (won 5/10 folds)
+Total elapsed       : 69.2s
+=== context size 4000 rows ===
+tabpfn 10.3.0 | torch 2.14.1+cu130 | device: cuda (NVIDIA L40S)
+Config: folds=10/10, n_estimators=auto, max_train_rows=4000, fit_mode=fit_preprocessors, seed=42
+Loaded X (12000, 358) (float32), y (12000,), NaN frac=0.248, mortality=0.1422
+[  12.4s] fold 0 ( 12.1s | fit=0.5s, pred=11.5s) | val=0.5735 | test=0.5887
+[  23.8s] fold 1 ( 11.5s | fit=0.3s, pred=10.8s) | val=0.5614 | test=0.5851
+[  35.3s] fold 2 ( 11.5s | fit=0.3s, pred=10.8s) | val=0.5661 | test=0.5288
+[  46.8s] fold 3 ( 11.5s | fit=0.5s, pred=10.8s) | val=0.5580 | test=0.5237
+[  58.2s] fold 4 ( 11.4s | fit=0.3s, pred=10.8s) | val=0.5787 | test=0.5872
+[  69.5s] fold 5 ( 11.4s | fit=0.3s, pred=10.8s) | val=0.4924 | test=0.6089
+[  80.9s] fold 6 ( 11.4s | fit=0.3s, pred=10.8s) | val=0.5815 | test=0.4948
+[  92.3s] fold 7 ( 11.4s | fit=0.3s, pred=10.8s) | val=0.6412 | test=0.6195
+[ 103.7s] fold 8 ( 11.5s | fit=0.3s, pred=10.8s) | val=0.5950 | test=0.6232
+[ 115.3s] fold 9 ( 11.6s | fit=0.5s, pred=10.8s) | val=0.5789 | test=0.5921
+
+Saved report to output/task4_tabpfn_ctx4000.json
+Saved per-fold predictions to output/task4_tabpfn_ctx4000_preds.npz
+
+=== Summary ===
+TabPFN 3.5 (final)  : 0.5752 +/- 0.0440
+Final - task1_logreg_tuned  : +0.0275 +/- 0.0315 (won 8/10 folds)
+Final - task2_resnet_tuned  : +0.0210 +/- 0.0142 (won 9/10 folds)
+Final - task3_xgboost_tuned : +0.0163 +/- 0.0268 (won 9/10 folds)
+Total elapsed       : 115.3s
+ context |     test PR-AUC |    val |             minus full |          minus XGBoost | pred s/fold
+     500 | 0.4776 +/- 0.0440 | 0.4815 | -0.1181 +/- 0.0264 ( 0/10) | -0.0813 +/- 0.0315 ( 0/10) |         3.8
+    1000 | 0.5165 +/- 0.0456 | 0.5200 | -0.0791 +/- 0.0306 ( 0/10) | -0.0424 +/- 0.0309 ( 0/10) |         4.4
+    2000 | 0.5521 +/- 0.0336 | 0.5560 | -0.0435 +/- 0.0222 ( 1/10) | -0.0068 +/- 0.0247 ( 5/10) |         6.4
+    4000 | 0.5752 +/- 0.0440 | 0.5727 | -0.0204 +/- 0.0169 ( 0/10) | +0.0163 +/- 0.0268 ( 9/10) |        10.9
+    9600 | 0.5956 +/- 0.0392 | 0.5978 |                    --- | +0.0367 +/- 0.0178 (10/10) |        22.5
+
+Saved report to output/task4_tabpfn_ablation.json
+Saved figure to output/task4_tabpfn_ablation.png
+Finished : Thu Dec  3 12:46:33 CET 2026

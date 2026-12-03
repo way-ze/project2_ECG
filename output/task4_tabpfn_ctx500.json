@@ -1,0 +1,176 @@
+{
+  "task": "task4",
+  "model": "TabPFN 3.5 (Track B: pretrained tabular foundation model, in-context learning)",
+  "metric": "test PR-AUC",
+  "n_folds": 10,
+  "seed": 42,
+  "split": "outer fold k = test, fold (k + 1) % 10 = validation, the 8 other folds = train",
+  "fixed_config": {
+    "tabpfn_version": "10.3.0",
+    "model_path": "auto (TabPFN 3.5 default)",
+    "n_estimators": "auto",
+    "max_train_rows": 500,
+    "fit_mode": "fit_preprocessors",
+    "memory_saving_mode": "auto",
+    "preprocessing": "none (float32 cast, native NaN handling)",
+    "hardware": "NVIDIA L40S",
+    "total_elapsed_seconds": 51.29
+  },
+  "default_hp": {},
+  "grid": {},
+  "final": {
+    "test_pr_auc": [
+      0.5111282357721586,
+      0.5202339723765546,
+      0.42770497459512014,
+      0.4294226603503377,
+      0.5277896690700273,
+      0.4970220972917884,
+      0.4032898002899283,
+      0.47385862553527325,
+      0.5120612215343304,
+      0.47314214205663435
+    ],
+    "mean": 0.4775653398872152,
+    "std": 0.043959613400287534
+  },
+  "paired_diff_final_minus": {
+    "task1_logreg_tuned": {
+      "mean": -0.07016539626651816,
+      "std": 0.04024870022588906,
+      "folds_won": 0
+    },
+    "task2_resnet_tuned": {
+      "mean": -0.07662564592708938,
+      "std": 0.026157693882145193,
+      "folds_won": 0
+    },
+    "task3_xgboost_tuned": {
+      "mean": -0.08132480709385352,
+      "std": 0.03151432862146617,
+      "folds_won": 0
+    }
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "config": {
+        "n_estimators": "auto",
+        "n_train_rows": 500,
+        "fit_mode": "fit_preprocessors"
+      },
+      "val_pr_auc": 0.5141771489202391,
+      "test_pr_auc": 0.5111282357721586,
+      "fit_seconds": 9.66,
+      "predict_seconds": 6.79
+    },
+    {
+      "fold": 1,
+      "config": {
+        "n_estimators": "auto",
+        "n_train_rows": 500,
+        "fit_mode": "fit_preprocessors"
+      },
+      "val_pr_auc": 0.43778525569443333,
+      "test_pr_auc": 0.5202339723765546,
+      "fit_seconds": 0.26,
+      "predict_seconds": 3.42
+    },
+    {
+      "fold": 2,
+      "config": {
+        "n_estimators": "auto",
+        "n_train_rows": 500,
+        "fit_mode": "fit_preprocessors"
+      },
+      "val_pr_auc": 0.43754126402764715,
+      "test_pr_auc": 0.42770497459512014,
+      "fit_seconds": 0.27,
+      "predict_seconds": 3.42
+    },
+    {
+      "fold": 3,
+      "config": {
+        "n_estimators": "auto",
+        "n_train_rows": 500,
+        "fit_mode": "fit_preprocessors"
+      },
+      "val_pr_auc": 0.5056345506294372,
+      "test_pr_auc": 0.4294226603503377,
+      "fit_seconds": 0.41,
+      "predict_seconds": 3.43
+    },
+    {
+      "fold": 4,
+      "config": {
+        "n_estimators": "auto",
+        "n_train_rows": 500,
+        "fit_mode": "fit_preprocessors"
+      },
+      "val_pr_auc": 0.5354651021887182,
+      "test_pr_auc": 0.5277896690700273,
+      "fit_seconds": 0.26,
+      "predict_seconds": 3.42
+    },
+    {
+      "fold": 5,
+      "config": {
+        "n_estimators": "auto",
+        "n_train_rows": 500,
+        "fit_mode": "fit_preprocessors"
+      },
+      "val_pr_auc": 0.3747750791932155,
+      "test_pr_auc": 0.4970220972917884,
+      "fit_seconds": 0.26,
+      "predict_seconds": 3.43
+    },
+    {
+      "fold": 6,
+      "config": {
+        "n_estimators": "auto",
+        "n_train_rows": 500,
+        "fit_mode": "fit_preprocessors"
+      },
+      "val_pr_auc": 0.4844531451442382,
+      "test_pr_auc": 0.4032898002899283,
+      "fit_seconds": 0.25,
+      "predict_seconds": 3.41
+    },
+    {
+      "fold": 7,
+      "config": {
+        "n_estimators": "auto",
+        "n_train_rows": 500,
+        "fit_mode": "fit_preprocessors"
+      },
+      "val_pr_auc": 0.5244415991987819,
+      "test_pr_auc": 0.47385862553527325,
+      "fit_seconds": 0.25,
+      "predict_seconds": 3.42
+    },
+    {
+      "fold": 8,
+      "config": {
+        "n_estimators": "auto",
+        "n_train_rows": 500,
+        "fit_mode": "fit_preprocessors"
+      },
+      "val_pr_auc": 0.5115056680019369,
+      "test_pr_auc": 0.5120612215343304,
+      "fit_seconds": 0.25,
+      "predict_seconds": 3.43
+    },
+    {
+      "fold": 9,
+      "config": {
+        "n_estimators": "auto",
+        "n_train_rows": 500,
+        "fit_mode": "fit_preprocessors"
+      },
+      "val_pr_auc": 0.4888217890597996,
+      "test_pr_auc": 0.47314214205663435,
+      "fit_seconds": 0.43,
+      "predict_seconds": 3.42
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+Job ID   : 35170263
+Node     : sgq01
+Started  : Thu Dec  3 11:13:31 CET 2026
+Workdir  : /scicore/home/s-gpu-course/course_gpu_04/2026_ML4H_Project_02
+Visible GPUs: 1  allocated: 1  CUDA_VISIBLE_DEVICES(slurm): 0
+/scicore/home/s-gpu-course/course_gpu_04/miniconda3/envs/ground/bin/python
+xgboost 3.2.0 | torch 2.14.1+cu130
+torch cuda:0 -> NVIDIA L40S, bus 0xa1, 43.8/44.4 GiB free
+Config: folds=10/10, seeds=[42, 1, 2, 3, 4, 5, 6, 7, 8, 9], models=['resnet', 'xgboost'], resnet epochs/patience=200/15, xgb rounds/patience=1000/50, xgb stochastic={'subsample': 0.8, 'colsample_bytree': 0.8}
+[resnet] device: cuda (NVIDIA L40S)
+[  47.3s] resnet fold 0 ( 47.3s) | seed 42 test=0.5767 (task 2 tuned=0.5767) | single seeds 0.5623 +/- 0.0132 | 10-seed ensemble test=0.5925 | lr=0.0006 wd=5e-06
+[  67.3s] resnet fold 1 ( 20.0s) | seed 42 test=0.5875 (task 2 tuned=0.5875) | single seeds 0.5745 +/- 0.0172 | 10-seed ensemble test=0.5900 | lr=0.0003 wd=5e-06
+[  90.1s] resnet fold 2 ( 22.8s) | seed 42 test=0.5107 (task 2 tuned=0.5107) | single seeds 0.5371 +/- 0.0157 | 10-seed ensemble test=0.5565 | lr=0.0003 wd=5e-06
+[ 112.2s] resnet fold 3 ( 22.1s) | seed 42 test=0.5229 (task 2 tuned=0.5229) | single seeds 0.5180 +/- 0.0135 | 10-seed ensemble test=0.5396 | lr=0.0006 wd=5e-06
+[ 136.0s] resnet fold 4 ( 23.8s) | seed 42 test=0.5452 (task 2 tuned=0.5452) | single seeds 0.5338 +/- 0.0075 | 10-seed ensemble test=0.5434 | lr=0.00015 wd=5e-06
+[ 156.4s] resnet fold 5 ( 20.5s) | seed 42 test=0.5818 (task 2 tuned=0.5818) | single seeds 0.5873 +/- 0.0118 | 10-seed ensemble test=0.6111 | lr=0.0006 wd=5e-06
+[ 185.8s] resnet fold 6 ( 29.4s) | seed 42 test=0.4712 (task 2 tuned=0.4712) | single seeds 0.4779 +/- 0.0097 | 10-seed ensemble test=0.4876 | lr=0.00015 wd=5e-06
+[ 212.3s] resnet fold 7 ( 26.5s) | seed 42 test=0.5938 (task 2 tuned=0.5938) | single seeds 0.5749 +/- 0.0128 | 10-seed ensemble test=0.5901 | lr=0.00015 wd=5e-06
+[ 236.1s] resnet fold 8 ( 23.7s) | seed 42 test=0.5957 (task 2 tuned=0.5957) | single seeds 0.5912 +/- 0.0069 | 10-seed ensemble test=0.6033 | lr=0.00015 wd=5e-06
+[ 265.7s] resnet fold 9 ( 29.7s) | seed 42 test=0.5563 (task 2 tuned=0.5563) | single seeds 0.5384 +/- 0.0182 | 10-seed ensemble test=0.5554 | lr=0.00015 wd=5e-06
+Saved output/task4_multiseed_resnet_preds.npz (265.7s)
+[xgboost] xgboost 3.2.0, device: cuda
+[  21.0s] xgboost fold 0 ( 21.0s) | seed 42 test=0.5603 (task 3 tuned=0.5515) | single seeds 0.5351 +/- 0.0225 | 10-seed ensemble test=0.5981 | lr=0.3 wd=0.5
+[  44.4s] xgboost fold 1 ( 23.3s) | seed 42 test=0.5673 (task 3 tuned=0.5693) | single seeds 0.5851 +/- 0.0172 | 10-seed ensemble test=0.6161 | lr=0.15 wd=1
+[  67.7s] xgboost fold 2 ( 23.3s) | seed 42 test=0.5254 (task 3 tuned=0.5171) | single seeds 0.5146 +/- 0.0144 | 10-seed ensemble test=0.5421 | lr=0.15 wd=0.5
+[  95.1s] xgboost fold 3 ( 27.5s) | seed 42 test=0.5223 (task 3 tuned=0.5685) | single seeds 0.5650 +/- 0.0271 | 10-seed ensemble test=0.6047 | lr=0.15 wd=1
+[ 116.9s] xgboost fold 4 ( 21.8s) | seed 42 test=0.5430 (task 3 tuned=0.5837) | single seeds 0.5768 +/- 0.0187 | 10-seed ensemble test=0.6140 | lr=0.15 wd=1
+[ 138.8s] xgboost fold 5 ( 21.9s) | seed 42 test=0.5571 (task 3 tuned=0.5530) | single seeds 0.5669 +/- 0.0212 | 10-seed ensemble test=0.6182 | lr=0.3 wd=2
+[ 157.3s] xgboost fold 6 ( 18.5s) | seed 42 test=0.5021 (task 3 tuned=0.4918) | single seeds 0.4669 +/- 0.0210 | 10-seed ensemble test=0.5089 | lr=0.3 wd=0.5
+[ 175.2s] xgboost fold 7 ( 17.9s) | seed 42 test=0.5509 (task 3 tuned=0.5926) | single seeds 0.5659 +/- 0.0132 | 10-seed ensemble test=0.6019 | lr=0.15 wd=2
+[ 192.3s] xgboost fold 8 ( 17.1s) | seed 42 test=0.5085 (task 3 tuned=0.5994) | single seeds 0.5527 +/- 0.0346 | 10-seed ensemble test=0.6127 | lr=0.3 wd=0.5
+[ 208.9s] xgboost fold 9 ( 16.6s) | seed 42 test=0.5981 (task 3 tuned=0.5620) | single seeds 0.5743 +/- 0.0200 | 10-seed ensemble test=0.6175 | lr=0.15 wd=0.5
+Saved output/task4_multiseed_xgboost_preds.npz (208.9s)
+
+Saved report to output/task4_multiseed.json
+Saved figure to output/task4_multiseed_seeds.png
+
+=== Summary ===
+Final (ResNet x10 + XGB x10): 0.5954 +/- 0.0383
+  final - task1_logreg_tuned    : +0.0477 +/- 0.0293 (won 9/10)
+  final - task2_resnet_tuned    : +0.0412 +/- 0.0141 (won 10/10)
+  final - task3_xgboost_tuned   : +0.0365 +/- 0.0202 (won 10/10)
+  final - task4_ensemble_final  : +0.0156 +/- 0.0158 (won 9/10)
+ResNet seed ensemble    : 0.5669 +/- 0.0377 | vs single tuned +0.0128 +/- 0.0156 (won 7/10)
+XGB seed ensemble       : 0.5934 +/- 0.0373 | vs single tuned +0.0345 +/- 0.0188 (won 10/10)
+XGB stochastic seed 42  : 0.5435 +/- 0.0294 | vs single tuned -0.0154 +/- 0.0380 (won 5/10)
+ResNet seed 42 vs Task 2: max |diff| = 0.00e+00
+Seed noise resnet  : within-fold std over seeds 0.0126 | between-fold std 0.0354
+Seed noise xgboost : within-fold std over seeds 0.0210 | between-fold std 0.0361
+Compute-matched (2_models): resnet_x2 0.5603 | xgboost_x2 0.5630 | resnet_x1+xgboost_x1 0.5768 | mixed-resnet +0.0164 (won 8), mixed-xgb +0.0137 (won 8)
+Compute-matched (10_models): resnet_x10 0.5669 | xgboost_x10 0.5934 | resnet_x5+xgboost_x5 0.5931 | mixed-resnet +0.0261 (won 9), mixed-xgb -0.0003 (won 5)
+Compute: resnet 266s on cuda, xgboost 209s on cuda
+Total elapsed: 479.6s
+Finished : Thu Dec  3 11:21:40 CET 2026

@@ -45,7 +45,8 @@ MEMBER_COST = {
     "task3_xgboost": {"seconds": 216.9, "hardware": "CPU (4 cores; XGBoost fell back from GPU)",
                       "log": "log/task3_xgboost_35167861.out"},
 }
-BLEND_WEIGHTS = np.round(np.linspace(0.0, 1.0, 21), 2)   # grid for the val-fitted blend (ablation only)
+TABPFN_JSON = OUTPUT_DIR / "task4_tabpfn.json"   # Track B results, only added to the figure if present
+BLEND_WEIGHTS =np.round(np.linspace(0.0, 1.0, 21), 2)   # grid for the val-fitted blend (ablation only)
 
 
 # ----------------------------------------------------------------------------------------------
@@ -208,7 +209,7 @@ def main():
     print(f"\nSaved report to {args.output}", flush=True)
 
     try:
-        save_figure(args.figure, final_scores, baselines)
+        save_figure(args.figure, final_scores, baselines, prevalence=float(y.mean()))
         print(f"Saved figure to {args.figure}", flush=True)
     except ImportError:
         print("matplotlib not available: figure skipped", flush=True)
@@ -228,24 +229,32 @@ def main():
           flush=True)
 
 
-def save_figure(path, final_scores, baselines):
+def save_figure(path, final_scores, baselines, prevalence):
     """Per-fold test PR-AUC: one grey line per fold through the baselines and the ensemble."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    labels = ["LogReg", "ResNet", "XGBoost", "Ensemble"]
-    table = np.array([baselines["task1_logreg_tuned"], baselines["task2_resnet_tuned"],
-                      baselines["task3_xgboost_tuned"], final_scores])     # (4, 10)
-    fig, ax = plt.subplots(figsize=(5, 3.5))
+    labels = ["LogReg", "ResNet", "XGBoost", "Ensemble\n(Track C)"]
+    rows = [baselines["task1_logreg_tuned"], baselines["task2_resnet_tuned"],
+            baselines["task3_xgboost_tuned"], final_scores]
+    if TABPFN_JSON.exists():   # Track B model, shown for comparison only (not used by the ensemble)
+        labels.append("TabPFN\n(Track B)")
+        rows.append(json.loads(TABPFN_JSON.read_text())["final"]["test_pr_auc"])
+    table = np.array(rows)     # (n_models, 10)
+    fig, ax = plt.subplots(figsize=(5.5, 3.5))
     x = np.arange(len(labels))
     for k in range(table.shape[1]):
-        ax.plot(x, table[:, k], color="0.75", lw=0.8, marker="o", ms=3, zorder=1)
+        ax.plot(x, table[:, k], color="0.75", lw=0.8, marker="o", ms=3, zorder=1,
+                label="one outer fold (test PR-AUC per model)" if k == 0 else None)
     ax.errorbar(x, table.mean(1), yerr=table.std(1, ddof=1), fmt="o", color="C3", capsize=4, zorder=2,
                 label="mean ± std over folds")
     ax.set_xticks(x, labels)
     ax.set_ylabel("test PR-AUC")
-    ax.legend(frameon=False, loc="lower right")
+    ax.axhline(prevalence, color="0.4", ls="--", lw=1, zorder=0,
+               label=f"chance level (death rate = {prevalence:.3f})")   # PR-AUC of a random classifier
+    ax.set_ylim(0, 0.7)
+    ax.legend(frameon=False, loc="lower right", bbox_to_anchor=(1.0, 0.27))   # above the chance line
     fig.tight_layout()
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=200)

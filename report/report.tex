@@ -1,24 +1,24 @@
-% =====================================================================
-%  ML4H Project 2 -- Task 4 report template
-%  PhysioNet/CinC Challenge 2012: ICU in-hospital mortality prediction
-%
-%  - 1--2 pages, covering Task 4 (open-ended final task) and comparison
-%    with the Tasks 1--3 baselines.
-% =====================================================================
 \documentclass[10pt,a4paper]{article}
 
-\usepackage[margin=1.5cm]{geometry}
+\usepackage[margin=1.6cm]{geometry}
 \usepackage{amsmath}
 \usepackage{graphicx}
 \usepackage{parskip}
 \usepackage{booktabs}
+\usepackage{enumitem}
 \usepackage{caption}
-\usepackage{subcaption}
 \usepackage{url}
 \usepackage{float}
-
-\usepackage[section]{placeins} % figures/tables stay within their section
 \usepackage[hidelinks]{hyperref}
+
+\captionsetup{font=small,skip=3pt}
+\setlength{\parskip}{3pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-1.8ex \@plus -0.5ex \@minus -0.2ex}{0.8ex \@plus 0.2ex}{\normalfont\large\bfseries}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.0ex \@plus 0.3ex \@minus 0.1ex}{-0.8em}{\normalfont\normalsize\bfseries}}
+\makeatother
 
 % \reportfigure{<file>}{<width>}: includes <file> if it exists, otherwise
 % draws a placeholder box of the same width showing the expected path.
@@ -31,208 +31,134 @@
   }%
 }
 
-\title{ML4H Project 2: PhysioNet 2012 ICU Mortality Prediction (Task 4)}
-\author{Pengfei Li, Wayne Zeng\\ \small course\_gpu\_04}
-\date{\today}
+\title{\vspace{-1.5cm}ML4H Project 2: PhysioNet 2012 ICU Mortality Prediction (Task 4)}
+\author{Pengfei Li, Wayne Zeng, Group 4}
+\date{\vspace{-0.4cm}\today}
 
 \begin{document}
 \maketitle
+\vspace{-0.4cm}
 
 % =====================================================================
 \section{Idea and Motivation}
-We use two tracks. We chose both tracks before we computed any Task~4 score.
-\textbf{Track C} is an ensemble of the tuned models of Tasks~2 and~3.
-\textbf{Track B} is the pretrained tabular foundation model TabPFN~\cite{hollmann2025}.
+\paragraph{Idea.}
+We follow \textbf{Track B} and evaluate the pretrained tabular foundation model TabPFN 3.5 \cite{hollmann2025,jaeger2026} on the Task 0 tabular dataset.
+TabPFN is a transformer-based foundation model for tabular data. It is pretrained once and inferred on new datasets without any retraining. The pretraining set consists of purely synthetic tables, which are generated with randomly set causal relationships between the features. The rows are then sampled from these generated relationships to form a table and the process is repeated millions of times. TabPFN was interesting to us because it isn't retrained at all, instead loading the whole training data in-context and predicting the test rows from it. The original weights were never changed.
 
-\textbf{Track C.} The ResNet~\cite{gorishniy2021} and XGBoost~\cite{chen2016} use the same 358 features, but they learn different functions.
-The ResNet learns a smooth function of imputed and standardised inputs. XGBoost learns axis-aligned splits and handles missing values itself.
-Thus we expect their errors to be only partly correlated. The mean of their predicted probabilities should then rank the patients better than
-each model alone. The ensemble adds no new information about the patients. It can only reduce the variance of the single models.
-The cost is that we must train two models instead of one.
+\paragraph{Motivation.}
+The PhysioNet dataset from Task 0 has 12k rows and 358 features, and our task is binary classification on in-hospital mortality. Jaeger et. al \cite{jaeger2026} claim that TabPFN 3.5 performs the best on small-to-medium range datasets like the one from Task 0. Secondly, XGBoost needs hyperparameter tuning to perform well (as seen in task 3), but TabPFN is already pretrained and can be used out of the box. Thirdly, since TabPFN is trained on purely synthetic data, PhysioNet's data is for sure not in the pretraining set. Therefore, we were interested to see if an untuned, synthetically trained, transformer-based dataset would perform better or worse on our task.
 
-\textbf{Track B.} TabPFN is a transformer. It was pretrained on millions of synthetic tables to predict labels \emph{in context}.
-The input is the training rows with their labels and the rows to classify. The model predicts in one forward pass.
-There is no gradient training and no hyperparameter search. Our data (9\,600 training rows, 358 features, 25\,\% missing values) is
-within the limits of the model, and the model accepts missing values. We expect the pretrained prior to help most on small, noisy tables like this one.
-
-% =====================================================================
 \section{Pipeline and Leakage Prevention}
-
 \paragraph{Data and missing values.}
-All models use the tabular dataset of Task~0 (\texttt{task0\_tabular\_dataset.npz}, 358 features). It contains the 5 static variables and,
-for each of the 35 time series, summary statistics, trajectory features and the number of measurements. This is the same input as in Tasks~2 and~3.
-The ResNet uses median imputation and standardisation, fitted on the 8 training folds. XGBoost and TabPFN use the raw features and handle the missing
-values internally. Missingness is informative, because sicker patients are measured more often. All models see it through the measurement counts.
+We use \texttt{task0\_tabular\_dataset.npz} with 358 features, described in more detail in the previous tasks. 
+The inputs are passed to TabPFN without external imputation or scaling, as TabPFN handles NaNs and outliers by design.
+Because sicker ICU patients are measured more frequently, missingness itself is informative and is visible to the model both through the raw missing entries and through the Task 0 measurement-count features created in Task 0.
 
-\paragraph{Model configuration and hyperparameters.}
-\emph{Track C.} The members are the tuned models of Tasks~2 and~3, without changes. In outer fold $k$, each member is trained on the 8 training folds.
-It uses the learning rate and weight decay that Task~2 or Task~3 selected on validation fold $k{+}1$ (3$\times$3 grid). Early stopping also uses validation fold $k{+}1$.
-The Task~2 and Task~3 scripts save the validation and test probabilities of the selected model in each fold.
-The ensemble is the \textbf{unweighted mean of the two probabilities}. We fixed the members and this rule before we computed any ensemble score.
-The ensemble has no parameters to fit.
-
-\emph{Track B.} We use \texttt{TabPFNClassifier} from \texttt{tabpfn} 10.3.0 with the default checkpoint (TabPFN-3.5) and the default settings
-(\texttt{n\_estimators="auto"}, \texttt{fit\_mode="fit\_preprocessors"}, \texttt{random\_state} $=42+k$).
-In outer fold $k$, the context is all 9\,600 patients of the 8 training folds. We tune nothing. The validation fold is scored, but not used for any decision.
-
-\paragraph{Evaluation protocol and leakage prevention.}
-We use the shared split: \texttt{StratifiedKFold(10, shuffle=True, random\_state=42)} and \texttt{get\_split(k)}.
-Fold $k$ is the test fold, fold $(k{+}1) \bmod 10$ is the validation fold, and the other 8 folds are the training folds.
-The imputer, the scaler, the network weights and the trees are fitted on the training folds. The hyperparameters and the number of epochs or trees
-are selected on the validation fold. The ensemble fits nothing. For TabPFN, the context and its internal preprocessing come from the training folds only.
-Before it averages, the ensemble script does two checks. First, both prediction files must contain the same patients and the same fold indices as \texttt{get\_split(k)}.
-Second, the test PR-AUC computed from the saved probabilities must equal the scores reported in Tasks~2 and~3.
-We use each test fold once, to report the score.
-The validation predictions of the ensemble members are optimistic, because the validation fold already selected their hyperparameters and stopping point.
-For this reason we do not fit blending weights on them. The ablation in Section~\ref{sec:analysis} measures this optimism.
+\paragraph{Model configuration and evaluation protocol.}
+We use \texttt{TabPFNClassifier} (\texttt{tabpfn}~10.3.0) with the default TabPFN-3.5 checkpoint and default settings (\texttt{n\_estimators="auto"}, \texttt{fit\_mode="fit\_preprocessors"}, \texttt{random\_state} $=42+k$), as instructed in task 4's description.
+We follow the exact same 10-fold evaluation protocol as in tasks 1-3 (\texttt{StratifiedKFold}, 10 folds, \texttt{shuffle=True}, \texttt{random\_state=42}) in the file order of \texttt{extracts/}, where fold $k$ is the test set (1\,200 patients), fold $k{+}1$ (mod 10) the validation set (1\,200 patients) and the 8 other folds the training set (9\,600 patients).
+Because TabPFN is pretrained with its own preprocessors, no hyperparameter tuning was performed. Each fold was evaluated once.
 
 % =====================================================================
 \section{Results}
-Table~\ref{tab:results} gives the test PR-AUC of the baselines and of the two Task~4 models. Figure~\ref{fig:results} shows the scores per fold.
-The Track~C ensemble gets $0.580 \pm 0.038$. It is better than each of its two members in all 10 folds.
-TabPFN gets $0.596 \pm 0.039$. It is better than the ResNet and XGBoost in all 10 folds.
 
 \begin{table}[htbp]
   \centering
-  \caption{Test PR-AUC over the 10 folds (mean $\pm$ std, ddof=1), and the paired difference to each baseline (Task~4 model minus baseline, mean $\pm$ std, folds won).}
-  \label{tab:results}
-  \begin{tabular}{lccc}
+  \small
+  \begin{tabular}{lcc}
     \toprule
-    Model & Test PR-AUC & Track C $-$ baseline & Track B $-$ baseline \\
+    Model & Test PR-AUC & TabPFN $-$ baseline \\
     \midrule
-    Task 1: Logistic Regression (tuned) & $0.548 \pm 0.031$ & $+0.032 \pm 0.034$ (8/10)  & $+0.048 \pm 0.033$ (9/10) \\
-    Task 2: ResNet (tuned)              & $0.554 \pm 0.042$ & $+0.026 \pm 0.018$ (10/10) & $+0.041 \pm 0.016$ (10/10) \\
-    Task 3: XGBoost (tuned)             & $0.559 \pm 0.033$ & $+0.021 \pm 0.011$ (10/10) & $+0.037 \pm 0.018$ (10/10) \\
+    Task 1: Logistic Regression (tuned) & $0.548 \pm 0.031$ & $+0.048 \pm 0.033$ (9/10) \\
+    Task 2: ResNet (tuned)              & $0.554 \pm 0.042$ & $+0.041 \pm 0.016$ (10/10) \\
+    Task 3: XGBoost (tuned)             & $0.559 \pm 0.033$ & $+0.037 \pm 0.018$ (10/10) \\
     \midrule
-    Track C: ResNet + XGBoost (mean of probabilities) & $\mathbf{0.580 \pm 0.038}$ & --- & --- \\
-    Track B: TabPFN-3.5, default settings              & $\mathbf{0.596 \pm 0.039}$ & --- & --- \\
+    Task 4 (Track B): TabPFN-3.5, default settings & $\mathbf{0.596 \pm 0.039}$ & --- \\
     \bottomrule
   \end{tabular}
+  \caption{Test PR-AUC over the 10 outer folds (mean $\pm$ std, ddof=1) and paired differences (TabPFN minus baseline, mean $\pm$ std, folds won).}
+  \label{tab:results}
 \end{table}
 
-\begin{figure}[htbp]
+\begin{figure}[!h]
   \centering
   \reportfigure{figures/task4_results.png}{0.6\linewidth}
-  \caption{Test PR-AUC per fold. Each grey line joins the scores of all five models on the same test fold. The order of the models on the
-  x-axis has no meaning. Red points show the mean and standard deviation over the 10 folds. The dashed line is chance level, which for
-  PR-AUC equals the death rate (0.142). Scores vary more between folds than between models, but within a fold the Task~4 models almost always come out ahead.}
+  \caption{Test PR-AUC per fold across the Tasks~1-3 baselines and TabPFN-3.5. Each grey line connects the same test fold across models. red markers show the 10-fold mean $\pm$ standard deviation}
   \label{fig:results}
 \end{figure}
 
+Table~\ref{tab:results} compares TabPFN-3.5 with the tuned baselines of Tasks 1-3 on the identical 10 test folds, and Figure~\ref{fig:results} shows the per-fold trajectories.
+TabPFN achieves a test PR-AUC of $0.596 \pm 0.039$, outperforming ResNet~\cite{gorishniy2021} and XGBoost~\cite{chen2016} on all 10 folds and logistic regression on 9 of 10 folds.
 % =====================================================================
 \section{Analysis, Ablation, and Limitations}\label{sec:analysis}
+\paragraph{Comparison with baselines and noise.}
+TabPFN improves over the three baselines by $+0.037$ to $+0.048$ PR-AUC.
+The large standard deviations in Table~\ref{tab:results} mostly reflect that some folds are harder than others for every model. When we compare fold to fold, TabPFN wins all 10 folds against XGBoost and ResNet (sign test $p \approx 0.002$, but this statistical test is optimistic the TabPFN, XGBoost and ResNet training sets overlap).
 
-\paragraph{Comparison with the baselines and noise.}
-The ensemble is $+0.021$ better than XGBoost, the best baseline. This gain is smaller than the standard deviation between folds (0.03 to 0.04).
-Thus the error bars in Figure~\ref{fig:results} overlap. Most of this spread comes from the test folds themselves. For example, fold~6 is the most difficult fold for all models.
-The paired differences remove this fold effect. Against XGBoost and the ResNet, the gain is about two times its standard deviation, and it is positive in 10 of 10 folds
-(sign test $p \approx 0.002$, paired $t \approx 6.2$). These tests are optimistic. Any two training sets share 7 of their 8 folds, so the folds are not independent.
-We conclude that the ensemble gives a small but consistent improvement over the ResNet and XGBoost.
-Against logistic regression, the gain is about equal to its standard deviation (8 of 10 folds). This is weaker evidence.
-
-TabPFN is $+0.037$ to $+0.048$ better than the three baselines. This is two to four times the paired standard deviation, and it wins 10 of 10 folds against the ResNet and XGBoost.
-This is the clearest improvement in this report.
-Against the Track~C ensemble, TabPFN gains $+0.016 \pm 0.013$ (8 of 10 folds). This is about one standard deviation. Thus we cannot say that one track is better than the other.
-
-\paragraph{Validation optimism.}
-TabPFN does not use the validation fold. Its validation PR-AUC (0.598) is almost equal to its test PR-AUC (0.596).
-The ensemble members were tuned and stopped early on the validation fold. The validation PR-AUC of the ensemble (0.600) is 0.020 higher than its test PR-AUC (0.580).
-This difference is a direct measurement of the optimism of the validation fold. It also means that we cannot compare the two tracks fairly on the validation folds.
-On the validation folds, TabPFN would lose by 0.002. We also did not rank the tracks on the test folds. We fixed both tracks in advance, and we report both.
-
-\paragraph{Ablation of Track C.}
-Table~\ref{tab:ablation} shows the ablation of the ensemble. Each member alone loses 0.02 to 0.03.
-PR-AUC depends only on the order of the scores. Thus we also tried the mean of the ranks instead of the mean of the probabilities. The result is the same, so the averaging rule is not important.
-We also fitted a blend weight $w$ on the validation fold, with $p = w \cdot p_\text{ResNet} + (1-w)\, p_\text{XGB}$ and 21 values of $w$.
-Compared with the plain mean, this increases the validation PR-AUC by $+0.0019$, but it changes the test PR-AUC by $-0.0004$.
-The selected weight changes between 0.20 and 0.65 from fold to fold. Thus the extra parameter fits noise in the 1\,200 validation patients, and the gain does not transfer to the test fold.
-The two members rank the patients in a similar order (mean Spearman $\rho = 0.86$ on the test folds). The remaining differences are sufficient for the mean to be better than each member.
+\paragraph{Ablation: context size.}
+As mentioned in the idea and motivation, TabPFN reads the training data as context during inference.
+To see how much this context matters, we gave TabPFN a random subset of 500, 1\,000, 2\,000 or 4\,000 training patients instead of all 9\,600.
+The subsets keep the class balance, and each smaller subset is contained in the larger one.
+We used a fixed seed ($42{+}k$) for fold $k$ and kept all other settings unchanged.
+Table~\ref{tab:context} shows that test PR-AUC rises with every increase in context size.
+The gain per step gets smaller, from $+0.039$ (500 to 1\,000) to $+0.020$ (4\,000 to 9\,600), but it has not levelled off.
+The last step still wins all 10 folds, so more training patients would likely help further.
+With 2\,000 patients (about a fifth of the training set), TabPFN is on par with XGBoost trained on all 9\,600 ($-0.007$, 5/10 folds).
+With 4\,000 it wins 9 of 10 folds against XGBoost, but the mean gain ($+0.016$) is smaller than its standard deviation ($0.027$), so this is weak evidence.
+We did not retrain XGBoost on the same subsets, so this is not a like-for-like comparison.
+At every context size, the mean validation PR-AUC is within $0.004$ of the mean test PR-AUC.
+Prediction time grows with context size, from 3.8\,s to 22.5\,s per fold.
 
 \begin{table}[htbp]
   \centering
-  \caption{Ablation of the Track~C ensemble on the same 10 folds. Difference = variant minus full model, paired over folds (mean $\pm$ std, folds won).}
-  \label{tab:ablation}
-  \begin{tabular}{llcc}
-    \toprule
-    Variant & Change & Test PR-AUC (mean $\pm$ std) & Diff.\ vs.\ full \\
-    \midrule
-    Full model   & ResNet + XGBoost, mean of probabilities & $0.580 \pm 0.038$ & --- \\
-    ResNet only  & drop XGBoost                             & $0.554 \pm 0.042$ & $-0.026 \pm 0.018$ (0/10) \\
-    XGBoost only & drop ResNet                              & $0.559 \pm 0.033$ & $-0.021 \pm 0.011$ (0/10) \\
-    Rank mean    & mean of ranks, not of probabilities      & $0.581 \pm 0.038$ & $+0.0013 \pm 0.0058$ (6/10) \\
-    Val. blend   & weight $w$ fitted on the validation fold & $0.579 \pm 0.040$ & $-0.0004 \pm 0.0025$ (2/10) \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-\paragraph{Ablation of Track B: context size.}
-We ran TabPFN again with a smaller context of 500, 1\,000, 2\,000 and 4\,000 rows. Each context is a stratified random subsample of the training folds,
-with a fixed seed per fold. The smaller subsamples are contained in the larger ones, so only the size changes. All other settings are the same as in the final run.
-Table~\ref{tab:context} shows the results. The test PR-AUC increases with each doubling of the context, by 0.02 to 0.04.
-It does not reach a plateau. The step from 4\,000 rows to all 9\,600 rows still adds $+0.020$, and the full context is better in all 10 folds.
-Thus more training data would probably still help. With about 2\,000 rows (21\,\% of the training data), TabPFN equals XGBoost trained on all 9\,600 rows.
-With 4\,000 rows, it is better than XGBoost in 9 of 10 folds. We did not train XGBoost on the same subsamples. Thus these results do not show
-that TabPFN is better than XGBoost with the same amount of data.
-At all context sizes, the validation PR-AUC is within 0.004 of the test PR-AUC. The prediction time increases approximately in proportion to the context size.
-
-\begin{table}[htbp]
-  \centering
-  \caption{Ablation of TabPFN: context size. Differences are paired over the 10 folds (mean $\pm$ std, folds won). XGBoost is the tuned Task~3 model with all 9\,600 training rows.}
+  \small
+  \caption{Context-size ablation of TabPFN-3.5 on the same 10 folds. Differences are paired over folds (mean $\pm$ std, folds won). XGBoost is the tuned Task~3 model trained on all 9\,600 rows.}
   \label{tab:context}
   \begin{tabular}{rcccc}
     \toprule
-    Context rows & Test PR-AUC & Diff.\ vs.\ full context & Diff.\ vs.\ XGBoost & Prediction time / fold \\
+    Context rows & Test PR-AUC & Diff.\ vs.\ full context & Diff.\ vs.\ XGBoost & Predict time / fold \\
     \midrule
-    500           & $0.478 \pm 0.044$ & $-0.118 \pm 0.026$ (0/10) & $-0.081 \pm 0.032$ (0/10) & 3.4\,s \\
-    1\,000        & $0.517 \pm 0.046$ & $-0.079 \pm 0.031$ (0/10) & $-0.042 \pm 0.031$ (0/10) & 4.3\,s \\
-    2\,000        & $0.552 \pm 0.034$ & $-0.043 \pm 0.022$ (1/10) & $-0.007 \pm 0.025$ (5/10) & 6.4\,s \\
-    4\,000        & $0.575 \pm 0.044$ & $-0.020 \pm 0.017$ (0/10) & $+0.016 \pm 0.027$ (9/10) & 10.8\,s \\
-    9\,600 (final) & $0.596 \pm 0.039$ & ---                      & $+0.037 \pm 0.018$ (10/10) & 22.1\,s \\
+    500            & $0.478 \pm 0.044$ & $-0.118 \pm 0.026$ (0/10) & $-0.081 \pm 0.032$ (0/10) & 3.8\,s \\
+    1\,000         & $0.517 \pm 0.046$ & $-0.079 \pm 0.031$ (0/10) & $-0.042 \pm 0.031$ (0/10) & 4.4\,s \\
+    2\,000         & $0.552 \pm 0.034$ & $-0.043 \pm 0.022$ (1/10) & $-0.007 \pm 0.025$ (5/10) & 6.4\,s \\
+    4\,000         & $0.575 \pm 0.044$ & $-0.020 \pm 0.017$ (0/10) & $+0.016 \pm 0.027$ (9/10) & 10.9\,s \\
+    9\,600 (final) & $0.596 \pm 0.039$ & ---                       & $+0.037 \pm 0.018$ (10/10) & 22.5\,s \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-\paragraph{Failure modes and limitations.}
-(i) The ensemble needs about 2.3 times the compute of XGBoost (Section~\ref{sec:compute}). The baselines are single models.
-Thus a part of the gain can come from averaging two models, and not from the difference between them.
-(ii) Both members use the same hand-made features. The ensemble cannot recover temporal information that Task~0 removed.
-Errors that both members make (for example in fold~6) stay in the ensemble.
-(iii) Logistic regression is not a member, because Task~1 did not save its predictions.
-(iv) For TabPFN we changed only the context size. We did not change the number of estimators or the other settings.
-Its weights have a non-commercial licence, and it needs a GPU for acceptable prediction times. Its prediction time increases with the size of the training set.
-(v) All results come from one fixed 10-fold split. The variation between folds is larger than the mean differences, and the paired tests assume more independence than the folds have.
+\paragraph{Limitations.}
+\begin{enumerate}[label=(\roman*), nosep, leftmargin=*]
+  \item TabPFN operates on the Task 0 summary table, and has no sense of temporal patterns (unlike a time series model like the ones suggested in Track A).
+  \item We ablated only context size and used the local base TabPFN-3.5 model (single-pass in-context learning) without varying \texttt{n\_estimators}, feature selection, or test-time compute scaling (TabPFN's Thinking mode~\cite{jaeger2026})
+  \item TabPFN's pretrained weights carry a non-commercial licence, require a GPU for practical inference, and scale poorly to much larger cohorts because inference attends over the training context.
+  \item All conclusions rest on one fixed 10-fold split with overlapping training sets.
+\end{enumerate}
 
 % =====================================================================
 \section{Compute Cost}\label{sec:compute}
-Table~\ref{tab:compute} compares the compute cost with the Task~3 XGBoost. All times are wall-clock times of the full 10-fold slurm runs on sciCORE.
-They include the 3$\times$3 hyperparameter grid (90 fits per model) and the predictions on the validation and test folds.
+Table~\ref{tab:compute} compares the runtime on sciCORE against Task 3's XGBoost.
+Because TabPFN doesn't do any training or hyperparameter tuning, its \texttt{fit} step only stores the context and fits internal preprocessors ($9.7$\,s in fold~0 including checkpoint loading; $0.3$--$0.5$\,s in folds~1--9).
+For TabPFN, most of the compute is spent on inference. $22.5$\,s/fold on one NVIDIA~L40S GPU to score the 2\,400 validation and test patients against 9\,600 context rows.
+The total 10-fold time ($241$\,s) is nearly identical to tuned XGBoost ($217$\,s across 90 grid fits on 4 CPU cores), but shifts the cost from one-time CPU training to GPU inference that scales with training-set size at deployment.
 
 \begin{table}[htbp]
   \centering
-  \caption{Compute cost of the full 10-fold evaluation (wall clock, from the slurm logs).}
+  \small
+  \caption{Compute cost of the full 10-fold evaluation (wall clock, from the sciCORE slurm logs).}
   \label{tab:compute}
   \begin{tabular}{lllll}
     \toprule
-    Model & Hardware & Train time & Inference time & Notes \\
+    Model & Hardware & Fit / train time & Inference time & Total / notes \\
     \midrule
-    Task 3: XGBoost (tuned) & CPU, 4 cores$^\dagger$ & 217\,s & included, $<1$\,s/fold & 90 fits \\
-    Track C: ResNet + XGBoost & 1$\times$ L40S (ResNet) + CPU (XGB)$^\dagger$ & 284\,s + 217\,s = 501\,s & included & + 6\,s ensembling job \\
-    Track B: TabPFN-3.5 & 1$\times$ L40S & 0.3--0.5\,s/fold & 22\,s/fold & 241\,s total, no tuning \\
+    Task 3: XGBoost (tuned) & CPU, 4 cores$^\dagger$ & 217\,s (90 fits) & included ($<1$\,s/fold) & 217\,s total \\
+    Task 4: TabPFN-3.5      & 1$\times$ NVIDIA L40S  & 0.3--0.5\,s/fold$^\ddagger$ & 22.5\,s/fold & 241\,s total, no tuning \\
     \bottomrule
   \end{tabular}
 
   \smallskip
-  {\footnotesize $^\dagger$ We requested a GPU node, but XGBoost did not find the GPU and used the CPU in all runs.}
+  {\footnotesize $^\dagger$A GPU node was requested, but XGBoost fell back to CPU. $^\ddagger$Fold~0 took 9.7\,s to load the pretrained weights.}
 \end{table}
-
-The Track~C ensemble needs about 2.3 times the compute of XGBoost. The averaging step itself takes almost no time.
-The full evaluation takes less than ten minutes. Thus we think that a consistent gain of $+0.02$ PR-AUC is worth the extra cost.
-For deployment, the ensemble must keep and run two models instead of one.
-
-For TabPFN, the cost is in the prediction step. The fit step only stores the context and fits the preprocessing.
-In the first fold it takes 9.7\,s, mostly to load the weights. One forward pass with the 9\,600 context rows then predicts the 2\,400 validation and test patients in 22\,s.
-The total time of 241\,s is almost equal to the 217\,s of XGBoost. But TabPFN uses a GPU instead of a CPU, and it needs no hyperparameter search.
-For each new prediction, TabPFN must process the full training set again as context.
 
 % =====================================================================
 \begingroup
@@ -242,6 +168,7 @@ For each new prediction, TabPFN must process the full training set again as cont
 \bibitem{gorishniy2021} Y. Gorishniy, I. Rubachev, V. Khrulkov, A. Babenko. \emph{Revisiting Deep Learning Models for Tabular Data}. NeurIPS, 2021.
 \bibitem{chen2016} T. Chen, C. Guestrin. \emph{XGBoost: A Scalable Tree Boosting System}. KDD, 2016.
 \bibitem{hollmann2025} N. Hollmann, S. M\"uller, L. Purucker, et al. \emph{Accurate predictions on small data with a tabular foundation model}. Nature 637, 2025.
+\bibitem{jaeger2026} B. J\"ager, N. Erickson, L. Grinsztajn, et al. \emph{TabPFN-3.5: Technical Report}. arXiv:2609.17895, 2026.
 \end{thebibliography}
 \endgroup
 

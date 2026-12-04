@@ -1,5 +1,0 @@
-Job ID   : 35144369
-Node     : sgq01
-Started  : Wed Dec  2 14:30:56 CET 2026
-Workdir  : /scicore/home/s-gpu-course/course_gpu_04/2026_ML4H_Project_02
-Visible GPUs: 1  allocated: 1  CUDA_VISIBLE_DEVICES(slurm): 0

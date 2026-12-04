@@ -246,13 +246,13 @@ def save_figure(path, final_scores, baselines, prevalence):
     x = np.arange(len(labels))
     for k in range(table.shape[1]):
         ax.plot(x, table[:, k], color="0.75", lw=0.8, marker="o", ms=3, zorder=1,
-                label="one outer fold (test PR-AUC per model)" if k == 0 else None)
+                label="same test fold" if k == 0 else None)
     ax.errorbar(x, table.mean(1), yerr=table.std(1, ddof=1), fmt="o", color="C3", capsize=4, zorder=2,
-                label="mean ± std over folds")
+                label="mean ± std")
     ax.set_xticks(x, labels)
     ax.set_ylabel("test PR-AUC")
     ax.axhline(prevalence, color="0.4", ls="--", lw=1, zorder=0,
-               label=f"chance level (death rate = {prevalence:.3f})")   # PR-AUC of a random classifier
+               label=f"chance ({prevalence:.3f})")   # PR-AUC of a random classifier
     ax.set_ylim(0, 0.7)
     ax.legend(frameon=False, loc="lower right", bbox_to_anchor=(1.0, 0.27))   # above the chance line
     fig.tight_layout()
